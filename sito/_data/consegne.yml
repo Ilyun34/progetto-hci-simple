@@ -37,3 +37,15 @@
       dettaglio: Flusso di interazione e legame con i task
     - titolo: Scelta
       dettaglio: Pro, contro e motivazione
+
+- codice: C4
+  titolo: Raffinamento del prototipo
+  descrizione: Prototipo interattivo raffinato in Figma, navigabile da un valutatore esterno, con le scelte di design e la guida per la valutazione euristica.
+  scadenza: 09/12/2026
+  sezioni:
+    - titolo: Prototipo raffinato
+      dettaglio: Link Figma navigabile, i 3 task della C3
+    - titolo: Scelte di design
+      dettaglio: Contenuti, navigazione, meccanismi di interazione
+    - titolo: Guida per i valutatori
+      dettaglio: Goal, utenti, contesto, task e limiti del prototipo
