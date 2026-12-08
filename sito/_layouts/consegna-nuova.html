@@ -4,7 +4,8 @@
 {% assign dir = "/" | append: page.codice | append: "/" %}
 {% assign numero = page.codice | remove: "C" %}
 {% assign indice = site.data.slide[page.codice] %}
-{% assign laterale = true %}{% if page.indice_laterale == false %}{% assign laterale = false %}{% endif %}
+{% comment %}Scelta di Ilya: slide a tutta larghezza, senza indice laterale (si riattiva con indice_laterale: true).{% endcomment %}
+{% assign laterale = false %}{% if page.indice_laterale == true %}{% assign laterale = true %}{% endif %}
 {% include slide.html codice=page.codice %}
 <html lang="it">
 <head>
