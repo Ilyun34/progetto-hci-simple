@@ -111,7 +111,7 @@ h2{font-size:clamp(32px,4.2vw,50px);margin:.35em 0 .35em;letter-spacing:-.01em}
 .dato.r{background:var(--rischio-bg);color:var(--rischio);border-color:#f6c4c4}
 .dato.p{background:var(--protetto-bg);color:var(--protetto);border-color:#bfe9d3;text-decoration:none}
 .barra{display:flex;align-items:center;gap:12px;border:1px solid var(--bordo-tenue);border-radius:var(--r-card);padding:10px 10px 10px 14px;background:#fff}
-.barra .mini{width:34px;height:15px;border-radius:999px;background:var(--blu-800);display:flex;align-items:center;justify-content:center;gap:5px;flex:none}
+.barra .mini{width:36px;height:16px;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));box-shadow:0 4px 10px -4px rgb(5 34 73 / .55);display:flex;align-items:center;justify-content:center;gap:5px;flex:none}
 .barra .mini span{width:5px;height:5px;border-radius:50%;background:#fff}
 .barra .t{font-size:14px;line-height:1.35;flex:1}
 .barra .t b{display:block;font-weight:700}
@@ -193,7 +193,7 @@ a.tappa:focus-visible .card{outline:3px solid var(--lilla-600);outline-offset:3p
 .lista span{font-size:15px;color:var(--testo-2)}
 
 /* Team */
-.team{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:44px;max-width:900px}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:40px;margin-top:48px;max-width:none}
 .persona{text-align:center}
 .foto{aspect-ratio:1;width:min(100%,112px);margin:0 auto 14px;border-radius:50%;background:var(--blu-100);overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--bordo),0 14px 26px -16px rgb(5 34 73 / .45);transition:transform .35s var(--ease),box-shadow .35s}
 .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
@@ -239,7 +239,6 @@ a.tappa:focus-visible .card{outline:3px solid var(--lilla-600);outline-offset:3p
 .faccia[data-e=fatto]{animation:salto-f .6s cubic-bezier(.3,.7,.4,1)}
 @keyframes salto-f{0%,100%{translate:0 0}35%{translate:0 -14px}65%{translate:0 2px}}
 /* Resta tra noi: occhiolino e testa inclinata */
-.faccia[data-e=segreto] .occhi{translate:-8% 0}
 .faccia[data-e=segreto] .oc + .oc .tondo{opacity:0;scale:.5}
 .faccia[data-e=segreto] .oc + .oc .felice{opacity:1;scale:1}
 .pallino{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#9AA3B2;box-shadow:0 2px 6px -2px rgb(5 34 73 / .35);pointer-events:none;z-index:2;will-change:transform,opacity}
@@ -371,9 +370,9 @@ footer a{color:#fff}
       <a href="#perche">Perché</a>
       <a href="#processo">Processo</a>
       <a href="#prototipo">Prototipo</a>
-      <a href="#conoscila">Conoscila</a>
+      <a href="#espressioni">Espressioni</a>
     </nav>
-    {% if site.prototipo_figma and site.prototipo_figma != "" %}<a class="btn pieno" href="{{ site.prototipo_figma }}" target="_blank" rel="noopener">Prova il prototipo</a>{% else %}<a class="btn pieno" href="#prototipo">Prova il prototipo</a>{% endif %}
+    {% if site.prototipo_figma and site.prototipo_figma != "" %}<a class="btn pieno" href="{{ site.prototipo_figma }}" target="_blank" rel="noopener">Esplora l'idea</a>{% else %}<a class="btn pieno" href="#prototipo">Esplora l'idea</a>{% endif %}
   </div>
 </header>
 
@@ -385,7 +384,7 @@ footer a{color:#fff}
       <h1>Ask everything.<br>Stay <em>maskd.</em></h1>
       <p class="lead">Nei chatbot incolliamo mail, referti, documenti e immagini pieni di dati nostri e di terzi. Maskd li riconosce mentre scrivi, li sostituisce con un'etichetta generica e li rimette al loro posto nella risposta.</p>
       <div class="azioni">
-        {% if site.prototipo_figma and site.prototipo_figma != "" %}<a class="btn pieno" href="{{ site.prototipo_figma }}" target="_blank" rel="noopener">Prova il prototipo</a>{% else %}<a class="btn pieno" href="#prototipo">Prova il prototipo</a>{% endif %}
+        {% if site.prototipo_figma and site.prototipo_figma != "" %}<a class="btn pieno" href="{{ site.prototipo_figma }}" target="_blank" rel="noopener">Esplora l'idea</a>{% else %}<a class="btn pieno" href="#prototipo">Esplora l'idea</a>{% endif %}
         <a class="btn vuoto" href="#come-funziona">Come funziona</a>
       </div>
     </div>
@@ -492,10 +491,10 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="blocco bianco espr" id="conoscila">
+<section class="blocco bianco espr" id="espressioni">
   <div class="wrap">
     <div class="testa centro">
-      <p class="eyebrow">Conoscila</p>
+      <p class="eyebrow">Espressioni</p>
       <h2>Prova le sue espressioni</h2>
       <p class="lead">Scegli un momento qui sotto e guarda come reagisce la mascotte.</p>
     </div>
