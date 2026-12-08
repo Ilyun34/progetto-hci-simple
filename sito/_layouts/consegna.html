@@ -128,6 +128,8 @@
   {% endif %}
 {% endfor %}
 {% assign gruppi = gruppi | split: "|" | uniq %}
+{% comment %}Con mostra_materiali: false in _config.yml la pagina mostra solo slide e link (scelta del gruppo).{% endcomment %}
+{% unless site.mostra_materiali %}{% assign gruppi = "" | split: "|" %}{% endunless %}
 {% if page.link or gruppi.size > 0 %}
   <div class="blocchi">
 {% if page.link %}

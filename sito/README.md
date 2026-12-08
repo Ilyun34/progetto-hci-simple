@@ -18,7 +18,7 @@ Il sito si aggiorna da solo: basta caricare i file nella cartella giusta.
 Nella radice del repository restano solo le cartelle delle consegne, `_riservato/` e i due file che GitHub Pages vuole lì: `index.html` (la home) e `_config.yml` (impostazioni). Tutto il resto del sito è in `sito/`:
 
 - `sito/_data/consegne.yml`: elenco delle consegne (titolo, descrizione, scadenza, sezioni)
-- `sito/_layouts/consegna.html`: la pagina di ogni consegna. Mostra le slide dentro la pagina (pdf.js, `sito/assets/slide-viewer.js`), poi link e materiali presi da soli dalle sottocartelle
+- `sito/_layouts/consegna.html`: la pagina di ogni consegna. Mostra le slide dentro la pagina (pdf.js, `sito/assets/slide-viewer.js`), poi i link del front matter. Foto e documenti delle sottocartelle restano nel repo ma non compaiono in pagina (`mostra_materiali: false` in `_config.yml`; mettilo a `true` per rimostrarli)
 - `sito/_data/slide/Cn.yml`: indice delle slide (capitolo e titolo di ogni pagina del PDF), che compare accanto al numero della slide; se manca, il visualizzatore funziona lo stesso
 - `sito/assets/maskd.css`: stile comune delle pagine delle consegne; `sito/assets/pdfjs/`: pdf.js 4.10.38 (legacy)
 - `sito/_includes/`: pezzi di pagina riusati

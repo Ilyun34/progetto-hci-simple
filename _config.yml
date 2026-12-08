@@ -12,3 +12,6 @@ exclude:
 
 # Link di condivisione del prototipo Figma (C4). Finché è vuoto, il bottone in home porta alla pagina C4.
 prototipo_figma: ""
+
+# Elenco di foto e documenti nelle pagine delle consegne (false = solo slide e link).
+mostra_materiali: false
