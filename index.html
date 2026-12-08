@@ -242,8 +242,7 @@ a.tappa:focus-visible .card{outline:3px solid var(--lilla-600);outline-offset:3p
 .faccia[data-e=segreto] .occhi{translate:-8% 0}
 .faccia[data-e=segreto] .oc + .oc .tondo{opacity:0;scale:.5}
 .faccia[data-e=segreto] .oc + .oc .felice{opacity:1;scale:1}
-.pallino{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#9AA3B2;box-shadow:0 2px 6px -2px rgb(5 34 73 / .35);pointer-events:none;z-index:0;will-change:transform,opacity}
-.palco-m .faccia{z-index:1}   /* i pallini che ricadono passano dietro la mascotte */
+.pallino{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#9AA3B2;box-shadow:0 2px 6px -2px rgb(5 34 73 / .35);pointer-events:none;z-index:2;will-change:transform,opacity}
 .faccia.colpo{transition-duration:.08s;box-shadow:0 0 0 12px rgb(0 191 99 / .22),0 0 0 26px rgb(0 191 99 / .09),0 34px 60px -26px rgb(5 34 73 / .6)}
 .didascalia{min-height:3.2em;margin-top:40px;font-size:17px;color:var(--testo-2);max-width:42ch;transition:opacity .25s}
 .didascalia b{display:block;font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lilla-600);margin-bottom:8px}
@@ -734,27 +733,38 @@ let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);atte
     // parte appena fuori dal riquadro, nella direzione scelta a caso
     const tx=dx>0?(P.width+16-hx)/dx:dx<0?(-16-hx)/dx:1e9, ty=dy>0?(P.height+16-hy)/dy:dy<0?(-16-hy)/dy:1e9;
     const dist=Math.min(tx,ty), sx=hx+dx*dist, sy=hy+dy*dist;
-    const vel=520, tArrivo=dist/vel*1000;          // arriva dritto, a velocità costante
-    // rimbalzo: riflessione sulla normale dell'ellisse, smorzata, poi cade a parabola
+    const vel=820, tArrivo=dist/vel*1000;          // arriva dritto e deciso, accelerando un poco prima dell'impatto
+    // rimbalzo: riflessione sulla normale dell'ellisse, smorzata; poi cade per gravità ma non attraversa la mascotte
     let nx=dx/(rx*rx), ny=dy/(ry*ry); const nl=Math.hypot(nx,ny); nx/=nl; ny/=nl;
-    let vx=-dx*vel, vy=-dy*vel; const dot=vx*nx+vy*ny; vx-=2*dot*nx; vy-=2*dot*ny;
-    vx*=.38; vy*=.38; vy-=90;                       // perde energia, un piccolo slancio verso l'alto
-    const lato=(Math.random()<.5?-1:1)*(110+Math.random()*90); vx+=-ny*lato; vy+=nx*lato;   // scivola un po' di lato, così non ricade dritto
-    const g=1500;
+    let vx=-dx, vy=-dy; const dot=vx*nx+vy*ny; vx-=2*dot*nx; vy-=2*dot*ny;
+    vx*=200; vy*=200; vy-=90;                       // velocità di uscita come prima
+    const lato=(Math.random()<.5?-1:1)*(110+Math.random()*90); vx+=-ny*lato; vy+=nx*lato;
+    const g=1500, Rx=rx+4, Ry=ry+4;                 // l'ellisse dell'alone fa da muro
     const p=document.createElement('span'); p.className='pallino'; palco.append(p);
-    const t0=performance.now(); let colpito=false;
+    let x=hx, y=hy, prima=null, colpito=false, vita=0;
+    const t0=performance.now();
     const passo=now=>{
       const t=now-t0;
       if(t<tArrivo){
-        const q=t/tArrivo; p.style.transform=`translate(${sx+(hx-sx)*q}px,${sy+(hy-sy)*q}px)`;
-      }else{
-        if(!colpito){colpito=true;f.classList.add('colpo');setTimeout(()=>f.classList.remove('colpo'),220);}
-        const u=(t-tArrivo)/1000, x=hx+vx*u, y=hy+vy*u+g*u*u/2;
-        const schiaccia=u<.08?`scale(${1.25-u*3},${.75+u*3})`:'';
-        p.style.transform=`translate(${x}px,${y}px) ${schiaccia}`;
-        p.style.opacity=String(Math.max(0,1-u/1.1));
-        if(y>P.height+20||u>1.1){p.remove();return;}
+        const q=t/tArrivo, e=q*q*(1.4-.4*q);         // parte un po' più piano e arriva più forte
+        p.style.transform=`translate(${sx+(hx-sx)*e}px,${sy+(hy-sy)*e}px)`;
+        requestAnimationFrame(passo); return;
       }
+      if(!colpito){colpito=true;prima=now;f.classList.add('colpo');setTimeout(()=>f.classList.remove('colpo'),240);}
+      const dt=Math.min(.032,(now-prima)/1000); prima=now; vita+=dt;
+      vy+=g*dt; x+=vx*dt; y+=vy*dt;
+      const ox=(x-cx)/Rx, oy=(y-cy)/Ry, e2=ox*ox+oy*oy;
+      if(e2<1){                                      // è entrato nell'alone: lo rimetto sul bordo e lo faccio scivolare
+        const m=1/Math.sqrt(e2); x=cx+(x-cx)*m; y=cy+(y-cy)*m;
+        let mx=(x-cx)/(Rx*Rx), my=(y-cy)/(Ry*Ry); const ml=Math.hypot(mx,my); mx/=ml; my/=ml;
+        const vn=vx*mx+vy*my;
+        if(vn<0){vx-=1.3*vn*mx; vy-=1.3*vn*my; vx*=.92; vy*=.92;}
+        if(Math.hypot(vx,vy)<80){vx+=-my*Math.sign(lato)*120; vy+=mx*Math.sign(lato)*120;}
+      }
+      const sq=vita<.09?`scale(${1.35-vita*4},${.65+vita*4})`:'';
+      p.style.transform=`translate(${x}px,${y}px) ${sq}`;
+      p.style.opacity=String(Math.max(0,1-vita/1.3));
+      if(y>P.height+20||vita>1.3){p.remove();return;}
       requestAnimationFrame(passo);
     };
     p.style.transform=`translate(${sx}px,${sy}px)`;
