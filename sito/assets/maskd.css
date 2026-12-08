@@ -174,4 +174,18 @@ footer a{color:#fff}
   .vicine .dopo{grid-column:auto}
   .schermo .zona{opacity:0!important}
 }
+/* Mascotte che accompagna (come in home): sempre in basso a destra, un clic riporta in cima */
+.compagno{all:unset;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:76px;aspect-ratio:131/56;z-index:20;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:arriva .6s cubic-bezier(.3,.7,.4,1) .3s both}
+.compagno .corpo{position:relative;width:100%;height:100%;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));display:flex;align-items:center;justify-content:center;gap:15%;box-shadow:0 6px 14px -4px rgb(5 34 73 / .45),0 1px 3px rgb(5 34 73 / .25);transition:box-shadow .3s,transform .25s var(--ease)}
+.compagno:hover .corpo{transform:translateY(-3px);box-shadow:0 10px 20px -6px rgb(5 34 73 / .5),0 1px 3px rgb(5 34 73 / .25)}
+.compagno:focus-visible .corpo{outline:3px solid var(--lilla-600);outline-offset:3px}
+.compagno .occhio{width:15%;aspect-ratio:1;border-radius:50%;background:#fff}
+.compagno .corpo.batte .occhio{animation:batti .18s ease-in-out}
+.compagno .corpo.salta{animation:salta .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes batti{50%{transform:scaleY(.1)}}
+@keyframes salta{0%{transform:none}25%{transform:translateY(-5px) scale(1.02,.98)}50%{transform:none}70%{transform:translateY(-2px)}100%{transform:none}}
+@keyframes arriva{0%{opacity:0;transform:translateY(16px) scale(.7)}60%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+.compagno.chiaro .corpo{background:#fff}
+.compagno.chiaro .occhio{background:var(--blu-800)}
+@media (max-width:560px){.compagno{width:60px;right:16px;bottom:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rivela{opacity:1;transform:none}}

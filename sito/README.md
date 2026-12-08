@@ -21,6 +21,7 @@ Nella radice del repository restano solo le cartelle delle consegne, `_riservato
 - `sito/_layouts/consegna.html`: la pagina di ogni consegna. Mostra le slide dentro la pagina (pdf.js, `sito/assets/slide-viewer.js`), poi i link del front matter. Foto e documenti delle sottocartelle restano nel repo ma non compaiono in pagina (`mostra_materiali: false` in `_config.yml`; mettilo a `true` per rimostrarli)
 - `sito/_data/slide/Cn.yml`: indice delle slide (capitolo e titolo di ogni pagina del PDF), che compare accanto al numero della slide; se manca, il visualizzatore funziona lo stesso
 - `sito/assets/maskd.css`: stile comune delle pagine delle consegne; `sito/assets/pdfjs/`: pdf.js 4.10.38 (legacy)
+- `sito/assets/compagno.js`: la mascotte che resta in basso a destra nelle pagine delle consegne (un clic riporta in cima). In home la stessa mascotte è nel codice di `index.html`: si stacca dal suo posto scorrendo e ci torna quando si risale
 - `sito/_includes/`: pezzi di pagina riusati
 - `index.html` (home): pagina a sé nello stile Maskd (layout: null, CSS dentro il file). Le tappe C1-C5 del processo sono scritte a mano nella sezione «Processo»: quando una consegna cambia stato, aggiorna lì l'etichetta (Completata / In corso / Prossima).
 - `sito/assets/img/`: immagini della home (foto del team, schermata dell'app, loghi)

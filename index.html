@@ -84,7 +84,7 @@ h2{font-size:clamp(32px,4.2vw,50px);margin:.35em 0 .35em;letter-spacing:-.01em}
 @keyframes alone{50%{transform:scale(1.08);opacity:.75}}
 .mascotte .alone{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(closest-side,rgb(155 105 198 / .28),transparent)}
 .maschera{position:relative;width:58%;aspect-ratio:131/56;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));box-shadow:0 30px 60px -20px rgb(5 34 73 / .55);display:flex;align-items:center;justify-content:center;gap:15%}
-.occhio{width:15%;aspect-ratio:1;border-radius:50%;background:#fff;transition:transform .12s linear}
+.occhio{width:15%;aspect-ratio:1;border-radius:50%;background:#fff}
 .maschera.batte .occhio{animation:batti .18s ease-in-out}
 @keyframes batti{50%{transform:scaleY(.1)}}
 .stato{position:absolute;bottom:23%;left:50%;transform:translateX(-50%);white-space:nowrap}
@@ -223,6 +223,25 @@ footer a{color:#fff}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rivela{opacity:1;transform:none}
 }
+
+/* --- Mascotte che accompagna: scorrendo si stacca e resta in basso a destra; un clic riporta in cima --- */
+.compagno{all:unset;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:76px;aspect-ratio:131/56;z-index:20;visibility:hidden;transform-origin:0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.compagno.attivo{visibility:visible}
+.compagno .corpo{position:relative;width:100%;height:100%;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));display:flex;align-items:center;justify-content:center;gap:15%;box-shadow:0 30px 60px -20px rgb(5 34 73 / .55);transition:box-shadow .3s,transform .25s var(--ease)}
+.compagno.fermo .corpo{box-shadow:0 6px 14px -4px rgb(5 34 73 / .45),0 1px 3px rgb(5 34 73 / .25)}
+.compagno.fermo:hover .corpo{transform:translateY(-3px);box-shadow:0 10px 20px -6px rgb(5 34 73 / .5),0 1px 3px rgb(5 34 73 / .25)}
+.compagno:focus-visible .corpo{outline:3px solid var(--lilla-600);outline-offset:3px}
+.compagno .corpo.salta{animation:salta .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes salta{0%{transform:none}25%{transform:translateY(-5px) scale(1.02,.98)}50%{transform:none}70%{transform:translateY(-2px)}100%{transform:none}}
+.compagno.sparisce{opacity:0;transition:opacity .18s}
+.compagno .corpo.batte .occhio{animation:batti .18s ease-in-out}
+.compagno .occhio{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+/* quando la mascotte parte, onde, alone e scritta del suo posto svaniscono e tornano con lei */
+.mascotte .onda,.mascotte .alone,.mascotte .stato{transition:opacity .5s}
+.mascotte.vuota .onda,.mascotte.vuota .alone,.mascotte.vuota .stato{opacity:0!important;animation-play-state:paused}
+.compagno.chiaro .corpo{background:#fff}
+.compagno.chiaro .occhio{background:var(--blu-800)}
+@media (max-width:560px){.compagno{width:60px;right:16px;bottom:16px}}
 </style>
 </head>
 <body>
@@ -401,15 +420,32 @@ footer a{color:#fff}
 const barraTop=document.getElementById('top');
 addEventListener('scroll',()=>barraTop.classList.toggle('scrolled',scrollY>80),{passive:true});
 
-// Occhi che seguono il puntatore
+// Occhi che seguono il puntatore (solo la mascotte grande).
+// occhiG.fermi: gli occhi restano al centro; occhiG.lento: fino a quell'istante si girano piano verso il puntatore
 const maschera=document.getElementById('maschera'), occhi=[...maschera.querySelectorAll('.occhio')];
+const occhiG={fermi:false,lento:0,x:0,y:0};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  addEventListener('pointermove',e=>{
-    const r=maschera.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-    const a=Math.atan2(e.clientY-cy,e.clientX-cx), d=Math.min(1,Math.hypot(e.clientX-cx,e.clientY-cy)/400);
-    const max=r.height*.16;
-    occhi.forEach(o=>o.style.transform=`translate(${Math.cos(a)*max*d}px,${Math.sin(a)*max*d}px)`);
-  });
+  let px=null,py=null,prima=performance.now();
+  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+  const morbido=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const ciclo=now=>{
+    const dt=Math.min(64,now-prima); prima=now;
+    let tx=0,ty=0;
+    if(!occhiG.fermi&&px!==null){
+      const r=maschera.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+      const a=Math.atan2(py-cy,px-cx), d=Math.min(1,Math.hypot(px-cx,py-cy)/400), max=r.height*.16;
+      tx=Math.cos(a)*max*d; ty=Math.sin(a)*max*d;
+    }
+    let x,y;
+    if(now<occhiG.lento){const m=morbido(1-(occhiG.lento-now)/1100);x=tx*m;y=ty*m;}  // dopo il ritorno: dal centro al puntatore, con calma
+    else{const k=1-Math.exp(-dt/70);x=occhiG.x+(tx-occhiG.x)*k;y=occhiG.y+(ty-occhiG.y)*k;}
+    if(Math.abs(x-occhiG.x)>.01||Math.abs(y-occhiG.y)>.01){
+      occhiG.x=x;occhiG.y=y;
+      occhi.forEach(o=>o.style.transform=`translate(${x}px,${y}px)`);
+    }
+    requestAnimationFrame(ciclo);
+  };
+  requestAnimationFrame(ciclo);
   setInterval(()=>{maschera.classList.add('batte');setTimeout(()=>maschera.classList.remove('batte'),200)},4200);
 }
 
@@ -428,6 +464,80 @@ btn.addEventListener('click',()=>{
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
+
+// --- La mascotte si stacca e ti accompagna in basso a destra ---
+(()=>{
+  const casa=document.querySelector('.mascotte'), grande=document.getElementById('maschera');
+  if(!casa||!grande) return;
+  const ridotto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c=document.createElement('button');
+  c.type='button'; c.className='compagno'; c.setAttribute('aria-label','Torna all\'inizio della pagina');
+  c.innerHTML='<span class="corpo"><span class="occhio"></span><span class="occhio"></span></span>';
+  document.body.append(c);
+  const corpo=c.querySelector('.corpo'), occhiC=[...c.querySelectorAll('.occhio')];
+  let fuori=false, giro=0;
+  const outCubic=t=>1-Math.pow(1-t,3);                                             // arrivo: frena senza uscire dallo schermo
+  const inOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;                              // ritorno morbido
+  // Il volo si ricalcola a ogni fotogramma: segue la mascotte grande anche mentre la pagina scorre
+  function vola(daGrande, durata, fine){
+    const mio=++giro;
+    c.style.transform='none';
+    const nat=c.getBoundingClientRect();
+    const t0=performance.now();
+    const passo=now=>{
+      if(mio!==giro) return;
+      const g=grande.getBoundingClientRect();
+      let p=Math.min(1,(now-t0)/durata), k=daGrande?outCubic(p):1-inOut(p);
+      const x=g.left+(nat.left-g.left)*k, y=g.top+(nat.top-g.top)*k;
+      const w=g.width+(nat.width-g.width)*k, h=g.height+(nat.height-g.height)*k;
+      c.style.transform=`translate(${x-nat.left}px,${y-nat.top}px) scale(${w/nat.width},${h/nat.height})`;
+      if(p<1) requestAnimationFrame(passo); else fine&&fine();
+    };
+    requestAnimationFrame(passo);
+  }
+  function stacca(animato){
+    fuori=true;
+    // il piccolo parte con lo sguardo di quello grande e torna piano al centro: in basso non segue il puntatore
+    occhiC.forEach(o=>{o.style.transition='none';o.style.transform=`translate(${occhiG.x}px,${occhiG.y}px)`;});
+    void corpo.offsetWidth;
+    occhiC.forEach(o=>{o.style.transition='';o.style.transform='';});
+    occhiG.fermi=true;
+    grande.style.visibility='hidden'; casa.classList.add('vuota');
+    c.classList.add('attivo'); c.classList.remove('fermo');
+    if(!animato||ridotto){giro++;c.style.transform='none';c.classList.add('fermo');return;}
+    vola(true,800,()=>{c.style.transform='none';c.classList.add('fermo');corpo.classList.remove('salta');void corpo.offsetWidth;corpo.classList.add('salta');});   // piccolo rimbalzo sul posto
+  }
+  function torna(){
+    fuori=false;
+    c.classList.remove('fermo'); casa.classList.remove('vuota');
+    const fine=()=>{
+      grande.style.visibility='';
+      occhiG.fermi=false; occhiG.lento=performance.now()+1100;   // arriva con gli occhi al centro, poi li gira piano verso il puntatore
+      c.classList.add('sparisce');
+      setTimeout(()=>{c.classList.remove('attivo','sparisce');c.style.transform='none';},200);
+    };
+    if(ridotto){giro++;fine();return;}
+    vola(false,850,fine);
+  }
+  c.addEventListener('click',()=>scrollTo({top:0,behavior:ridotto?'auto':'smooth'}));
+  // sopra il footer scuro diventa bianca con gli occhi blu, come il logo del footer
+  const piede=document.querySelector('footer');
+  const tono=()=>{if(!piede)return;const r=c.getBoundingClientRect();c.classList.toggle('chiaro',piede.getBoundingClientRect().top<r.top+r.height/2);};
+  addEventListener('scroll',tono,{passive:true}); addEventListener('resize',tono);
+
+  let primo=true;
+  // si stacca quando la mascotte grande arriva sotto la barra in alto, torna quando è di nuovo tutta visibile
+  new IntersectionObserver(([e])=>{
+    const visibile=e.isIntersecting&&e.intersectionRatio>=.98;
+    if(!visibile&&!fuori) stacca(!primo);
+    else if(visibile&&fuori) torna();
+    primo=false;
+  },{threshold:[0,.5,.98,1],rootMargin:'-76px 0px 0px 0px'}).observe(grande);
+  if(!ridotto){
+    setInterval(()=>{corpo.classList.add('batte');setTimeout(()=>corpo.classList.remove('batte'),200)},4200);
+    setInterval(()=>{if(!c.classList.contains('fermo')||c.matches(':hover'))return;corpo.classList.remove('salta');void corpo.offsetWidth;corpo.classList.add('salta');},7000);
+  }
+})();
 </script>
 </body>
 </html>
