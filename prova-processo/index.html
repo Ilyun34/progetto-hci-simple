@@ -1,0 +1,290 @@
+---
+layout: null
+title: Prova · sezione Processo
+---
+{% assign tappe = "01|Capire|Needfinding|Sondaggio e interviste a utenti ed esperto.|ok|C1~02|Definire|Bisogni e idea|Sessioni osservate, personas, scenari, nome.|ok|C2~03|Ideare|Task e primi prototipi|Tre task, storyboard, due concept a confronto.|ok|C3~04|Prototipare|Prototipo raffinato|Prototipo interattivo e scelte di design.|wip|C4~05|Valutare|Valutazione|Valutazione euristica e test con utenti.|no|C5" | split: "~" %}
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prova · sezione Processo</title>
+<link rel="icon" href="../sito/assets/img/icone/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blu-800:#062D61; --blu-900:#052249; --lilla-600:#7B4FB0; --lilla-50:#F3ECFA;
+  --blu-100:#E7ECF5; --blu-50:#F1F5FD; --neutro-100:#ECEFF4; --testo:#0B1220; --testo-2:#5B6270; --bordo:#C9CED8; --bordo-tenue:#E6E9EF;
+  --protetto:#007A45; --protetto-400:#00BF63; --protetto-bg:#E6F9EF;
+  --serif:"Playfair Display", Georgia, serif; --sans:"Mulish", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1); --molla:cubic-bezier(.34,1.4,.64,1);
+  --grad:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));
+  --ombra:0 1px 2px rgb(5 34 73 / .05), 0 18px 40px -18px rgb(5 34 73 / .22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.6 var(--sans);color:var(--testo);background:var(--blu-50);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,48px)}
+.eyebrow{font:700 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--lilla-600)}
+header{padding:56px 0 20px}
+h1{font:700 clamp(34px,5vw,52px)/1.08 var(--serif);color:var(--blu-800);margin:14px 0 14px}
+header p{color:var(--testo-2);max-width:66ch}
+header a{color:var(--blu-800);font-weight:700}
+.prop{background:#fff;padding:72px 0 80px;margin-top:28px}
+.etic{display:flex;gap:14px;align-items:flex-start;margin-bottom:40px;padding-bottom:26px;border-bottom:1px dashed var(--bordo-tenue)}
+.etic .k{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lilla-600);color:#fff;font:800 15px/1 var(--sans);margin-top:2px}
+.etic h2{font:800 20px/1.2 var(--sans);color:var(--blu-800);margin-bottom:4px}
+.etic p{color:var(--testo-2);font-size:15.5px;max-width:74ch}
+.etic p b{color:var(--testo)}
+.testa .eyebrow{display:block;margin-bottom:12px}
+.testa h3.titolo{font:700 clamp(30px,4vw,44px)/1.08 var(--serif);color:var(--blu-800)}
+.testa p{color:var(--testo-2);margin-top:12px;font-size:18px}
+.scorre{overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * clamp(16px,5vw,48px));padding:0 clamp(16px,5vw,48px)}
+.scorre::-webkit-scrollbar{display:none}
+.st{font:700 12px/1 var(--sans);display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:999px}
+.st.ok{background:var(--protetto-bg);color:var(--protetto)}
+.st.wip{background:var(--lilla-50);color:var(--lilla-600)}
+.st.no{background:var(--neutro-100);color:var(--testo-2)}
+.apri{font:700 13px/1 var(--sans);color:var(--blu-800);display:inline-flex;align-items:center;gap:6px}
+.apri i{font-style:normal;transition:translate .25s var(--ease)}
+a:hover .apri i{translate:4px 0}
+.fase{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lilla-600)}
+
+/* ============ 1 · La mascotte che cresce ============ */
+.a{min-width:900px;margin-top:52px}
+.a .pillola{position:relative;height:66px;border-radius:999px;background:var(--blu-50);box-shadow:inset 0 0 0 1px var(--blu-100);display:grid;grid-template-columns:repeat(5,1fr)}
+.a .pillola .zona{position:relative;display:flex;align-items:center;justify-content:center;font:800 13px/1 var(--sans);letter-spacing:.08em;color:#9aa3b2;z-index:2;transition:color .3s}
+.a .pillola .zona + .zona::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:1.5px;border-radius:2px;background:var(--blu-100)}
+.a .riempi{position:absolute;left:5px;top:5px;bottom:5px;width:calc(var(--fin) - 10px);border-radius:999px;background:var(--grad);box-shadow:0 14px 26px -14px rgb(5 34 73 / .7);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;gap:10px;transform-origin:left;transition:width 1.6s var(--ease)}
+.a:not(.vista) .riempi{width:56px}
+.a .riempi i{width:13px;height:13px;border-radius:50%;background:#fff;transition:translate .35s var(--ease)}
+.a .riempi.batte i{animation:batti .22s}
+.a .pillola .zona.fatta{color:rgb(255 255 255 / .75)}
+.a .pillola .zona.fatta.qui{color:#fff}
+.a .pillola .zona.qui:not(.fatta){color:var(--blu-800)}
+.a .righe{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.a .card{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--blu-100);border-radius:14px;padding:18px;transition:translate .3s var(--ease),box-shadow .3s,border-color .3s}
+.a .card::before{content:"";position:absolute;left:50%;top:-23px;width:1.5px;height:22px;background:var(--blu-100);transition:background .3s}
+.a a.card:hover{translate:0 -4px;box-shadow:var(--ombra);border-color:var(--blu-800)}
+.a a.card:hover::before{background:var(--blu-800)}
+.a .card h4{font:800 17px/1.25 var(--sans);color:var(--blu-800)}
+.a .card p{font-size:14px;color:var(--testo-2);line-height:1.5}
+.a .card .giu{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.a .card.dopo{background:transparent;border-color:var(--bordo-tenue)}
+.a .card.ora{border-color:var(--lilla-600);box-shadow:0 0 0 3px var(--lilla-50)}
+@keyframes batti{50%{scale:1 .1}}
+
+/* ============ 2 · Pannelli a fisarmonica ============ */
+.b{display:flex;gap:12px;height:360px;min-width:900px;margin-top:52px}
+.b .pan{position:relative;flex:1;min-width:0;border-radius:20px;overflow:hidden;text-decoration:none;background:#fff;border:1px solid var(--blu-100);padding:22px;display:flex;flex-direction:column;transition:flex .6s var(--ease),background .4s,border-color .3s,box-shadow .3s;cursor:pointer}
+.b .pan.aperto{flex:3.4;box-shadow:var(--ombra);border-color:var(--blu-800)}
+.b .pan.ora{background:var(--grad);border-color:transparent;color:#fff}
+.b .pan.dopo{background:transparent;border:1.5px dashed var(--bordo)}
+.b .num{font:700 56px/1 var(--serif);color:var(--blu-100);transition:color .4s,font-size .5s var(--ease)}
+.b .pan.aperto .num{color:var(--blu-800)}
+.b .pan.ora .num{color:rgb(255 255 255 / .25)}
+.b .pan.ora.aperto .num{color:#fff}
+.b .vert{position:absolute;left:22px;bottom:22px;writing-mode:vertical-rl;rotate:180deg;font:800 17px/1 var(--sans);color:var(--blu-800);white-space:nowrap;transition:opacity .25s}
+.b .pan.ora .vert{color:#fff}
+.b .pan.aperto .vert{opacity:0}
+.b .dentro{margin-top:auto;width:min(420px,100%);opacity:0;translate:0 12px;transition:opacity .25s,translate .4s var(--ease);pointer-events:none}
+.b .pan.aperto .dentro{opacity:1;translate:0 0;transition-delay:.22s;pointer-events:auto}
+.b .dentro h4{font:700 28px/1.1 var(--serif);color:var(--blu-800);margin:10px 0 8px}
+.b .dentro p{font-size:15px;color:var(--testo-2)}
+.b .pan.ora .dentro h4,.b .pan.ora .dentro p{color:#fff}
+.b .pan.ora .fase{color:#C9B3EA}
+.b .dentro .giu{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.b .dentro .apri{background:var(--blu-800);color:#fff;padding:11px 16px;border-radius:999px}
+.b .pan.ora .apri{background:#fff;color:var(--blu-800)}
+.b .pan.ora .st.wip{background:rgb(255 255 255 / .16);color:#fff}
+.b .pallino{position:absolute;top:24px;right:22px;width:10px;height:10px;border-radius:50%;background:var(--protetto-400);box-shadow:0 0 0 4px var(--protetto-bg)}
+.b .pan.ora .pallino{background:#fff;box-shadow:0 0 0 4px rgb(255 255 255 / .2);animation:respira 2s infinite}
+.b .pan.dopo .pallino{background:var(--bordo);box-shadow:none}
+.b .occhi{position:absolute;right:22px;bottom:24px;display:flex;gap:7px;opacity:0;transition:opacity .3s}
+.b .pan.ora.aperto .occhi{opacity:1}
+.b .occhi i{width:9px;height:9px;border-radius:50%;background:#fff;animation:batti 4s infinite 1s}
+@keyframes respira{50%{box-shadow:0 0 0 8px rgb(255 255 255 / 0)}}
+
+/* ============ 3 · Binario con la mascotte ============ */
+.c{min-width:900px;margin-top:60px}
+.c .binario{position:relative;height:56px}
+.c .linea{position:absolute;left:10%;right:10%;top:26px;height:4px;border-radius:4px;background:var(--blu-100)}
+.c .linea i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--blu-800),var(--lilla-600));transform-origin:left;scale:var(--p,0) 1;transition:scale 1.2s var(--ease)}
+.c .fermate{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.c .fermata{position:relative;display:flex;justify-content:center;align-items:flex-start}
+.c .fermata span{margin-top:14px;font:800 12px/1 var(--sans);letter-spacing:.06em;padding:8px 12px;border-radius:999px;background:#fff;color:var(--blu-800);box-shadow:0 0 0 1.5px var(--blu-800);transition:background .3s,color .3s,translate .3s var(--ease)}
+.c .fermata.fatta span{background:var(--blu-800);color:#fff}
+.c .fermata.dopo span{color:var(--testo-2);box-shadow:0 0 0 1.5px var(--bordo)}
+.c .fermata.qui span{translate:0 6px}
+.c .treno{position:absolute;top:-14px;left:0;width:46px;height:20px;margin-left:-23px;border-radius:999px;background:var(--grad);display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 0 0 3px #fff,0 10px 18px -8px rgb(5 34 73 / .6);transition:translate .7s var(--molla);z-index:3}
+.c .treno i{width:5.5px;height:5.5px;border-radius:50%;background:#fff;transition:translate .25s var(--ease)}
+.c .treno.batte i{animation:batti .22s}
+.c .righe{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+.c .card{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--blu-50);border-radius:16px;padding:18px;border:1px solid transparent;transition:background .3s,border-color .3s,translate .3s var(--ease),box-shadow .3s}
+.c a.card:hover,.c .card.qui{background:#fff;border-color:var(--blu-800);box-shadow:var(--ombra);translate:0 -3px}
+.c .card.dopo{background:transparent;border:1px dashed var(--bordo)}
+.c .card h4{font:800 17px/1.25 var(--sans);color:var(--blu-800)}
+.c .card p{font-size:14px;color:var(--testo-2);line-height:1.5}
+.c .card .giu{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ============ 4 · Il futuro è mascherato ============ */
+.d{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;min-width:900px;margin-top:52px;counter-reset:t}
+.d .card{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;background:#fff;border:1px solid var(--blu-100);border-radius:18px;padding:20px 18px;min-height:250px;transition:translate .3s var(--ease),box-shadow .3s,border-color .3s}
+.d a.card:hover{translate:0 -4px;box-shadow:var(--ombra);border-color:var(--blu-800)}
+.d .card .n{font:700 40px/1 var(--serif);color:var(--blu-100)}
+.d .card.ora{background:var(--grad);border-color:transparent}
+.d .card.ora .n{color:rgb(255 255 255 / .22)}
+.d .card.ora h4,.d .card.ora p{color:#fff}
+.d .card.ora .fase{color:#C9B3EA}
+.d .card.ora .st.wip{background:rgb(255 255 255 / .16);color:#fff}
+.d .card.ora .apri{color:#fff}
+.d .card h4{font:800 17px/1.25 var(--sans);color:var(--blu-800)}
+.d .card p{font-size:14px;color:var(--testo-2);line-height:1.5}
+.d .card .giu{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+/* le barre che coprono il testo */
+.d .m{--mc:var(--blu-800);color:transparent;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--mc),var(--mc)) right/100% 100% no-repeat;--r:calc(var(--i,0) * 90ms + var(--c,0) * 140ms);transition:background-size .55s var(--ease) var(--r),color .15s calc(var(--r) + .2s)}
+.d .card.ora .m{--mc:#fff}
+.d.vista .card:not(.dopo) .m{background-size:0% 100%;color:inherit}
+.d .card.dopo{background:repeating-linear-gradient(135deg,#fff 0 12px,var(--blu-50) 12px 24px);border-style:dashed;border-color:var(--bordo)}
+.d .card.dopo .m{--mc:#B8C0CE}
+.d .card.dopo:hover .m{animation:trema .5s var(--ease)}
+.d .card.dopo .m{display:inline-block;position:relative}
+.d .card.dopo .faccina{position:absolute;right:16px;top:20px;width:40px;height:18px;border-radius:999px;background:var(--grad);display:flex;align-items:center;justify-content:center;gap:7px}
+.d .card.dopo .faccina i{width:6px;height:6px;border-radius:50%;background:#fff}
+.d .card.dopo .faccina i:last-child{height:2.5px;border-radius:2px;width:7px}
+.d .card.dopo .nota{font:700 12.5px/1.3 var(--sans);color:var(--lilla-600)}
+@keyframes trema{30%{translate:-2px 0}60%{translate:2px 0}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="eyebrow">Prova · non è nel sito</span>
+  <h1>Sezione Processo</h1>
+  <p>Quattro modi di mostrare le cinque consegne, sempre in orizzontale e senza i pallini col tratteggio. Passa col mouse sulle tappe. Si possono mescolare pezzi diversi. <a href="../#processo">Com'è adesso</a></p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="prop" id="p1"><div class="wrap">
+  <div class="etic"><span class="k">1</span><div><h2>La mascotte che cresce</h2><p>Il percorso è <b>una grande pillola</b> divisa in cinque parti. La parte fatta è <b>la mascotte stessa che si allunga</b> fino alla consegna in corso, con gli occhi in punta: quando passi su una tappa la guarda. Sotto, una scheda per tappa.</p></div></div>
+  <div class="testa"><span class="eyebrow">Processo</span><h3 class="titolo">Dalla ricerca al prototipo</h3><p>Cinque tappe. Apri una tappa per sfogliare le sue slide e i link della consegna.</p></div>
+  <div class="scorre"><div class="a">
+    <div class="pillola">
+      {% for t in tappe %}{% assign c = t | split: "|" %}<span class="zona{% if c[4] != 'no' %} fatta{% endif %}" data-i="{{ forloop.index0 }}">{{ c[5] }}</span>{% endfor %}
+      <span class="riempi" style="--fin:80%"><i></i><i></i></span>
+    </div>
+    <div class="righe">
+      {% for t in tappe %}{% assign c = t | split: "|" %}{% if c[4] == 'no' %}<div class="card dopo" data-i="{{ forloop.index0 }}">{% else %}<a class="card{% if c[4] == 'wip' %} ora{% endif %}" href="../{{ c[5] }}/" data-i="{{ forloop.index0 }}">{% endif %}
+        <span class="fase">{{ c[1] }}</span><h4>{{ c[2] }}</h4><p>{{ c[3] }}</p>
+        <span class="giu">{% if c[4] == 'ok' %}<span class="st ok">✓ Completata</span>{% elsif c[4] == 'wip' %}<span class="st wip">● In corso</span>{% else %}<span class="st no">Prossima</span>{% endif %}{% if c[4] != 'no' %}<span class="apri">Apri <i>→</i></span>{% endif %}</span>
+      {% if c[4] == 'no' %}</div>{% else %}</a>{% endif %}{% endfor %}
+    </div>
+  </div></div>
+</div></section>
+
+<!-- ============ 2 ============ -->
+<section class="prop" id="p2"><div class="wrap">
+  <div class="etic"><span class="k">2</span><div><h2>Pannelli a fisarmonica</h2><p>Cinque pannelli alti uno accanto all'altro. <b>Quello su cui passi si apre</b> e mostra la tappa, gli altri si stringono e mostrano solo numero e nome in verticale. All'inizio è aperta <b>la consegna in corso</b>, colorata come la mascotte e con i suoi occhi.</p></div></div>
+  <div class="testa"><span class="eyebrow">Processo</span><h3 class="titolo">Dalla ricerca al prototipo</h3><p>Cinque tappe. Apri una tappa per sfogliare le sue slide e i link della consegna.</p></div>
+  <div class="scorre"><div class="b">
+    {% for t in tappe %}{% assign c = t | split: "|" %}{% if c[4] == 'no' %}<div class="pan dopo" tabindex="0">{% else %}<a class="pan{% if c[4] == 'wip' %} ora aperto{% endif %}" href="../{{ c[5] }}/">{% endif %}
+      <span class="num">{{ c[0] }}</span><span class="pallino"></span>
+      <span class="vert">{{ c[2] }}</span>
+      <span class="dentro"><span class="fase">{{ c[1] }} · {{ c[5] }}</span><h4>{{ c[2] }}</h4><p>{{ c[3] }}</p>
+        <span class="giu">{% if c[4] == 'ok' %}<span class="st ok">✓ Completata</span>{% elsif c[4] == 'wip' %}<span class="st wip">● In corso</span>{% else %}<span class="st no">Prossima</span>{% endif %}{% if c[4] != 'no' %}<span class="apri">Apri la consegna <i>→</i></span>{% endif %}</span></span>
+      {% if c[4] == 'wip' %}<span class="occhi"><i></i><i></i></span>{% endif %}
+    {% if c[4] == 'no' %}</div>{% else %}</a>{% endif %}{% endfor %}
+  </div></div>
+</div></section>
+
+<!-- ============ 3 ============ -->
+<section class="prop" id="p3"><div class="wrap">
+  <div class="etic"><span class="k">3</span><div><h2>Binario con la mascotte</h2><p>Una <b>linea piena</b> con le cinque consegne come fermate. <b>La mascotte aspetta alla consegna in corso</b>; quando passi su una scheda scivola fino alla sua fermata guardando dove va, come nel menu.</p></div></div>
+  <div class="testa"><span class="eyebrow">Processo</span><h3 class="titolo">Dalla ricerca al prototipo</h3><p>Cinque tappe. Apri una tappa per sfogliare le sue slide e i link della consegna.</p></div>
+  <div class="scorre"><div class="c">
+    <div class="binario">
+      <span class="linea" style="--p:.75"><i></i></span>
+      <div class="fermate">{% for t in tappe %}{% assign c = t | split: "|" %}<span class="fermata{% if c[4] == 'ok' %} fatta{% elsif c[4] == 'no' %} dopo{% endif %}"><span>{{ c[5] }}</span></span>{% endfor %}</div>
+      <span class="treno"><i></i><i></i></span>
+    </div>
+    <div class="righe">
+      {% for t in tappe %}{% assign c = t | split: "|" %}{% if c[4] == 'no' %}<div class="card dopo" data-i="{{ forloop.index0 }}">{% else %}<a class="card" href="../{{ c[5] }}/" data-i="{{ forloop.index0 }}"{% if c[4] == 'wip' %} data-ora{% endif %}>{% endif %}
+        <span class="fase">{{ c[1] }}</span><h4>{{ c[2] }}</h4><p>{{ c[3] }}</p>
+        <span class="giu">{% if c[4] == 'ok' %}<span class="st ok">✓ Completata</span>{% elsif c[4] == 'wip' %}<span class="st wip">● In corso</span>{% else %}<span class="st no">Prossima</span>{% endif %}{% if c[4] != 'no' %}<span class="apri">Apri <i>→</i></span>{% endif %}</span>
+      {% if c[4] == 'no' %}</div>{% else %}</a>{% endif %}{% endfor %}
+    </div>
+  </div></div>
+</div></section>
+
+<!-- ============ 4 ============ -->
+<section class="prop" id="p4"><div class="wrap">
+  <div class="etic"><span class="k">4</span><div><h2>Il futuro è mascherato</h2><p>Quando arrivi alla sezione, il testo di ogni scheda è <b>coperto da barre come un dato protetto</b> che si tolgono una dopo l'altra, da sinistra a destra. <b>La tappa che deve ancora arrivare resta mascherata</b>, con la mascotte che fa l'occhiolino («resta tra noi»). La consegna in corso ha i colori della mascotte.</p></div></div>
+  <div class="testa"><span class="eyebrow">Processo</span><h3 class="titolo">Dalla ricerca al prototipo</h3><p>Cinque tappe. Apri una tappa per sfogliare le sue slide e i link della consegna.</p></div>
+  <div class="scorre"><div class="d">
+    {% for t in tappe %}{% assign c = t | split: "|" %}{% assign ci = forloop.index0 %}{% if c[4] == 'no' %}<div class="card dopo" style="--c:{{ ci }}">{% else %}<a class="card{% if c[4] == 'wip' %} ora{% endif %}" href="../{{ c[5] }}/" style="--c:{{ ci }}">{% endif %}
+      <span class="n">{{ c[0] }}</span>
+      <span class="fase"><span class="m" style="--i:0">{{ c[1] }}</span></span>
+      <h4><span class="m" style="--i:1">{{ c[2] }}</span></h4>
+      <p><span class="m" style="--i:2">{{ c[3] }}</span></p>
+      {% if c[4] == 'no' %}<span class="faccina"><i></i><i></i></span><span class="giu"><span class="nota">Si svela con la prossima consegna</span></span>{% else %}<span class="giu">{% if c[4] == 'ok' %}<span class="st ok">✓ Completata</span>{% else %}<span class="st wip">● In corso</span>{% endif %}<span class="apri">Apri <i>→</i></span></span>{% endif %}
+    {% if c[4] == 'no' %}</div>{% else %}</a>{% endif %}{% endfor %}
+  </div></div>
+</div></section>
+<div style="height:60px"></div>
+
+<script>
+(() => {
+  // comparsa quando la sezione entra nello schermo (1 e 4); torna a coprirsi se esci e rientri
+  const oss = new IntersectionObserver((v) => v.forEach((e) => e.target.classList.toggle('vista', e.isIntersecting)), { threshold: .35 });
+  document.querySelectorAll('.a, .d').forEach((n) => oss.observe(n));
+
+  // 1 · occhi in punta alla mascotte che guardano la tappa
+  const a = document.querySelector('.a');
+  const occhiA = a.querySelectorAll('.riempi i'), riempi = a.querySelector('.riempi');
+  const zone = [...a.querySelectorAll('.zona')];
+  a.querySelectorAll('.righe [data-i]').forEach((card) => {
+    const i = +card.dataset.i;
+    card.addEventListener('pointerenter', () => {
+      const z = zone[i].getBoundingClientRect(), r = riempi.getBoundingClientRect();
+      const dx = (z.left + z.width / 2) - (r.right - 26);
+      const d = Math.max(-1, Math.min(1, dx / 160));
+      occhiA.forEach((o) => (o.style.translate = `${d * 3}px ${-1}px`));
+      zone.forEach((zz, k) => zz.classList.toggle('qui', k === i));
+    });
+    card.addEventListener('pointerleave', () => { occhiA.forEach((o) => (o.style.translate = '')); zone.forEach((zz) => zz.classList.remove('qui')); riempi.classList.add('batte'); setTimeout(() => riempi.classList.remove('batte'), 240); });
+  });
+
+  // 2 · fisarmonica: si apre il pannello su cui passi; uscendo torna aperta la consegna in corso
+  const b = document.querySelector('.b'), pannelli = [...b.querySelectorAll('.pan')], base = b.querySelector('.pan.ora');
+  const apri = (p) => pannelli.forEach((x) => x.classList.toggle('aperto', x === p));
+  pannelli.forEach((p) => { p.addEventListener('pointerenter', () => apri(p)); p.addEventListener('focus', () => apri(p));
+    p.addEventListener('click', (e) => { if (!p.classList.contains('aperto')) { e.preventDefault(); apri(p); } }); });
+  b.addEventListener('pointerleave', () => apri(base));
+
+  // 3 · binario: la mascotte va alla fermata della scheda su cui passi
+  const c = document.querySelector('.c'), treno = c.querySelector('.treno'), occhiC = treno.querySelectorAll('i');
+  const fermate = [...c.querySelectorAll('.fermata')], schede = [...c.querySelectorAll('.righe [data-i]')];
+  const casa = schede.findIndex((s) => s.hasAttribute('data-ora'));
+  let dove = null, t;
+  function vai(i, guarda = true) {
+    const f = fermate[i]; const x = f.offsetLeft + f.offsetWidth / 2;
+    const dir = dove === null ? 0 : Math.sign(i - dove); dove = i;
+    treno.style.translate = `${x}px 0`;
+    fermate.forEach((ff, k) => ff.classList.toggle('qui', k === i));
+    schede.forEach((s, k) => s.classList.toggle('qui', k === i && !s.matches(':hover') && k === casa && !c.matches(':hover')));
+    if (!guarda || !dir) return;
+    occhiC.forEach((o) => (o.style.translate = `${dir * 2.5}px 0`));
+    clearTimeout(t); t = setTimeout(() => { occhiC.forEach((o) => (o.style.translate = '')); treno.classList.add('batte'); setTimeout(() => treno.classList.remove('batte'), 240); }, 600);
+  }
+  schede.forEach((s, i) => s.addEventListener('pointerenter', () => vai(i)));
+  c.querySelector('.righe').addEventListener('pointerleave', () => vai(casa));
+  const posa = () => { treno.style.transition = 'none'; vai(dove ?? casa, false); treno.offsetWidth; treno.style.transition = ''; };
+  addEventListener('resize', posa); (document.fonts ? document.fonts.ready : Promise.resolve()).then(posa); posa();
+})();
+</script>
+</body>
+</html>
