@@ -15,3 +15,6 @@ prototipo_figma: ""
 
 # Elenco di foto e documenti nelle pagine delle consegne (false = solo slide e link).
 mostra_materiali: false
+
+# Indirizzo pubblico del sito: serve per l'immagine di anteprima quando si condivide un link (WhatsApp, mail, social).
+indirizzo_sito: "https://ilyun34.github.io/progetto-hci-simple/"

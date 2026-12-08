@@ -1,0 +1,24 @@
+{%- comment -%}
+  Icona nella scheda del browser e anteprima del link (WhatsApp, Telegram, mail, social).
+  Parametri: titolo, descrizione, percorso (pagina, es. "C3/"), base ("" in home, "../" nelle consegne).
+{%- endcomment -%}
+{%- assign url_pagina = site.indirizzo_sito | append: include.percorso -%}
+{%- assign immagine = site.indirizzo_sito | append: "sito/assets/img/anteprima-link.jpg" -%}
+<link rel="icon" href="{{ include.base }}sito/assets/img/icone/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ include.base }}sito/assets/img/icone/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ include.base }}sito/assets/img/icone/apple-touch-icon.png">
+<meta name="theme-color" content="#F1F5FD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maskd · Gruppo SIMPLE">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="{{ include.titolo | escape }}">
+<meta property="og:description" content="{{ include.descrizione | escape }}">
+<meta property="og:url" content="{{ url_pagina }}">
+<meta property="og:image" content="{{ immagine }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Maskd con la mascotte e lo slogan Ask everything. Stay maskd.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ include.titolo | escape }}">
+<meta name="twitter:description" content="{{ include.descrizione | escape }}">
+<meta name="twitter:image" content="{{ immagine }}">

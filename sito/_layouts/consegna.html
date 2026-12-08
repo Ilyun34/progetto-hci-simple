@@ -14,6 +14,8 @@
 <title>{{ page.title }} · Maskd</title>
 {% if page.anteprima %}<meta name="robots" content="noindex">{% endif %}
 <meta name="description" content="{{ page.lead | default: info.descrizione | escape }}">
+{% capture titolo_link %}{{ page.title }} · Maskd{% endcapture %}{% capture desc_link %}{{ page.lead | default: info.descrizione }}{% endcapture %}{% capture percorso_link %}{{ page.codice }}/{% endcapture %}
+{% include condivisione.html titolo=titolo_link descrizione=desc_link percorso=percorso_link base=base %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Quicksand:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
