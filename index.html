@@ -242,7 +242,8 @@ a.tappa:focus-visible .card{outline:3px solid var(--lilla-600);outline-offset:3p
 .faccia[data-e=segreto] .occhi{translate:-8% 0}
 .faccia[data-e=segreto] .oc + .oc .tondo{opacity:0;scale:.5}
 .faccia[data-e=segreto] .oc + .oc .felice{opacity:1;scale:1}
-.pallino{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--rischio);box-shadow:0 0 0 3px rgb(211 32 32 / .15);pointer-events:none;z-index:2}
+.pallino{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#9AA3B2;box-shadow:0 2px 6px -2px rgb(5 34 73 / .35);pointer-events:none;z-index:0;will-change:transform,opacity}
+.palco-m .faccia{z-index:1}   /* i pallini che ricadono passano dietro la mascotte */
 .faccia.colpo{transition-duration:.08s;box-shadow:0 0 0 12px rgb(0 191 99 / .22),0 0 0 26px rgb(0 191 99 / .09),0 34px 60px -26px rgb(5 34 73 / .6)}
 .didascalia{min-height:3.2em;margin-top:40px;font-size:17px;color:var(--testo-2);max-width:42ch;transition:opacity .25s}
 .didascalia b{display:block;font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lilla-600);margin-bottom:8px}
@@ -495,9 +496,9 @@ footer a{color:#fff}
 <section class="blocco bianco espr" id="conoscila">
   <div class="wrap">
     <div class="testa centro">
-      <p class="eyebrow">La mascotte</p>
-      <h2>Ti dice sempre cosa sta facendo</h2>
-      <p class="lead">La mascotte di Maskd ha un'espressione per ogni momento della protezione, così capisci a che punto è senza leggere nulla. Provale.</p>
+      <p class="eyebrow">Conoscila</p>
+      <h2>Prova le sue espressioni</h2>
+      <p class="lead">Scegli un momento qui sotto e guarda come reagisce la mascotte.</p>
     </div>
     <div class="palco-m">
       <div class="faccia" id="faccia" data-e="ascolta" role="img" aria-label="Mascotte di Maskd: Ascolta">
@@ -730,23 +731,38 @@ let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);atte
     // punto d'impatto sul bordo dell'alone (ellisse un po' più grande della mascotte)
     const rx=F.width/2+22, ry=F.height/2+22, k=1/Math.sqrt((dx*dx)/(rx*rx)+(dy*dy)/(ry*ry));
     const hx=cx+dx*k, hy=cy+dy*k;
-    const lontano=Math.hypot(P.width,P.height);
-    const sx=cx+dx*lontano, sy=cy+dy*lontano;
-    // rimbalzo: riflessione sulla normale dell'ellisse, con un po' di caso
+    // parte appena fuori dal riquadro, nella direzione scelta a caso
+    const tx=dx>0?(P.width+16-hx)/dx:dx<0?(-16-hx)/dx:1e9, ty=dy>0?(P.height+16-hy)/dy:dy<0?(-16-hy)/dy:1e9;
+    const dist=Math.min(tx,ty), sx=hx+dx*dist, sy=hy+dy*dist;
+    const vel=520, tArrivo=dist/vel*1000;          // arriva dritto, a velocità costante
+    // rimbalzo: riflessione sulla normale dell'ellisse, smorzata, poi cade a parabola
     let nx=dx/(rx*rx), ny=dy/(ry*ry); const nl=Math.hypot(nx,ny); nx/=nl; ny/=nl;
-    let vx=-dx, vy=-dy; const dot=vx*nx+vy*ny; vx-=2*dot*nx; vy-=2*dot*ny;
-    const giraR=(Math.random()-.5)*.8, c=Math.cos(giraR), sn=Math.sin(giraR); [vx,vy]=[vx*c-vy*sn,vx*sn+vy*c];
-    const ex=hx+vx*lontano*.7, ey=hy+vy*lontano*.7;
+    let vx=-dx*vel, vy=-dy*vel; const dot=vx*nx+vy*ny; vx-=2*dot*nx; vy-=2*dot*ny;
+    vx*=.38; vy*=.38; vy-=90;                       // perde energia, un piccolo slancio verso l'alto
+    const lato=(Math.random()<.5?-1:1)*(110+Math.random()*90); vx+=-ny*lato; vy+=nx*lato;   // scivola un po' di lato, così non ricade dritto
+    const g=1500;
     const p=document.createElement('span'); p.className='pallino'; palco.append(p);
-    const an=p.animate([
-      {transform:`translate(${sx}px,${sy}px)`,opacity:1},
-      {transform:`translate(${hx}px,${hy}px) scale(1.3,.7)`,opacity:1,offset:.45},
-      {transform:`translate(${ex}px,${ey}px) scale(.8)`,opacity:0}
-    ],{duration:900,easing:'cubic-bezier(.4,0,.6,1)'});
-    setTimeout(()=>{f.classList.add('colpo');setTimeout(()=>f.classList.remove('colpo'),220);},405);
-    an.onfinish=()=>p.remove();
+    const t0=performance.now(); let colpito=false;
+    const passo=now=>{
+      const t=now-t0;
+      if(t<tArrivo){
+        const q=t/tArrivo; p.style.transform=`translate(${sx+(hx-sx)*q}px,${sy+(hy-sy)*q}px)`;
+      }else{
+        if(!colpito){colpito=true;f.classList.add('colpo');setTimeout(()=>f.classList.remove('colpo'),220);}
+        const u=(t-tArrivo)/1000, x=hx+vx*u, y=hy+vy*u+g*u*u/2;
+        const schiaccia=u<.08?`scale(${1.25-u*3},${.75+u*3})`:'';
+        p.style.transform=`translate(${x}px,${y}px) ${schiaccia}`;
+        p.style.opacity=String(Math.max(0,1-u/1.1));
+        if(y>P.height+20||u>1.1){p.remove();return;}
+      }
+      requestAnimationFrame(passo);
+    };
+    p.style.transform=`translate(${sx}px,${sy}px)`;
+    requestAnimationFrame(passo);
   }
-  function avviaPallini(){clearTimeout(timerP);clearInterval(timerP);if(attuale!=='protegge'||lento)return;timerP=setTimeout(()=>{pallino();timerP=setInterval(pallino,10000);},1100);}
+  // uno ogni 2,5-5 secondi, finché resta su Protegge
+  function prossimo(){timerP=setTimeout(()=>{pallino();if(attuale==='protegge')prossimo();},2500+Math.random()*2500);}
+  function avviaPallini(){clearTimeout(timerP);if(attuale!=='protegge'||lento)return;timerP=setTimeout(()=>{pallino();prossimo();},900);}
   new MutationObserver(avviaPallini).observe(f,{attributes:true,attributeFilter:['data-e']});
   const ordine=Object.keys(testi);
   new IntersectionObserver(([e])=>{
