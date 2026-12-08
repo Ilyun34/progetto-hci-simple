@@ -9,3 +9,6 @@ exclude:
   - README.md
   - "**/README.md"
   - sito/README.md
+
+# Link di condivisione del prototipo Figma (C4). Finché è vuoto, il bottone in home porta alla pagina C4.
+prototipo_figma: ""

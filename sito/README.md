@@ -20,4 +20,7 @@ Nella radice del repository restano solo le cartelle delle consegne, `_riservato
 - `sito/_data/consegne.yml`: elenco delle consegne (titolo, descrizione, scadenza, sezioni)
 - `sito/_layouts/`: modelli delle pagine; `consegna.html` elenca da solo slide e materiali
 - `sito/_includes/`: pezzi di pagina riusati
-- `sito/assets/style.css`: stile comune
+- `sito/assets/style.css`: stile comune delle pagine delle consegne
+- `index.html` (home): pagina a sé nello stile Maskd (layout: null, CSS dentro il file). Le tappe C1-C5 del processo sono scritte a mano nella sezione «Processo»: quando una consegna cambia stato, aggiorna lì l'etichetta (Completata / In corso / Prossima).
+- `sito/assets/img/`: immagini della home (foto del team, schermata dell'app, loghi)
+- Link al prototipo Figma: `prototipo_figma` in `_config.yml`; se è vuoto il bottone porta alla pagina C4
