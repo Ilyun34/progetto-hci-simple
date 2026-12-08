@@ -10,7 +10,8 @@ exclude:
   - "**/README.md"
   - sito/README.md
 
-# Link di condivisione del prototipo Figma (C4). Finché è vuoto, il bottone in home porta alla pagina C4.
+# Link di condivisione del prototipo Figma (C4). Quando è pieno, «Prova il prototipo» (barra in alto e home) apre
+# direttamente il prototipo; finché è vuoto porta alla sezione Prototipo della home.
 prototipo_figma: ""
 
 # Elenco di foto e documenti nelle pagine delle consegne (false = solo slide e link).

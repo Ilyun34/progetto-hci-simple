@@ -371,9 +371,9 @@ footer a{color:#fff}
       <a href="#perche">Perché</a>
       <a href="#processo">Processo</a>
       <a href="#prototipo">Prototipo</a>
-      <a href="#team">Team</a>
+      <a href="#espressioni">Espressioni</a>
     </nav>
-    <a class="btn pieno" href="#prototipo">Prova il prototipo</a>
+    {% if site.prototipo_figma and site.prototipo_figma != "" %}<a class="btn pieno" href="{{ site.prototipo_figma }}" target="_blank" rel="noopener">Prova il prototipo</a>{% else %}<a class="btn pieno" href="#prototipo">Prova il prototipo</a>{% endif %}
   </div>
 </header>
 
@@ -385,7 +385,7 @@ footer a{color:#fff}
       <h1>Ask everything.<br>Stay <em>maskd.</em></h1>
       <p class="lead">Nei chatbot incolliamo mail, referti, documenti e immagini pieni di dati nostri e di terzi. Maskd li riconosce mentre scrivi, li sostituisce con un'etichetta generica e li rimette al loro posto nella risposta.</p>
       <div class="azioni">
-        <a class="btn pieno" href="#prototipo">Prova il prototipo</a>
+        {% if site.prototipo_figma and site.prototipo_figma != "" %}<a class="btn pieno" href="{{ site.prototipo_figma }}" target="_blank" rel="noopener">Prova il prototipo</a>{% else %}<a class="btn pieno" href="#prototipo">Prova il prototipo</a>{% endif %}
         <a class="btn vuoto" href="#come-funziona">Come funziona</a>
       </div>
     </div>
@@ -492,7 +492,7 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="blocco bianco espr" id="mascotte">
+<section class="blocco bianco espr" id="espressioni">
   <div class="wrap">
     <div class="testa centro">
       <p class="eyebrow">La mascotte</p>
