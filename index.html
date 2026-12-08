@@ -158,12 +158,25 @@ section.blocco{padding:clamp(72px,9vw,120px) 0}
 .tappa .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--sans);background:var(--blu-800);color:#fff;border:4px solid var(--blu-50);margin-bottom:14px}
 .tappa.corso-attuale .n{background:var(--lilla-600)}
 .tappa.dopo .n{background:#fff;color:var(--testo-2);box-shadow:inset 0 0 0 1.5px var(--bordo)}
-.tappa .card{background:#fff;border-radius:var(--r-card);padding:18px;border:1px solid var(--bordo-tenue);flex:1;transition:transform .2s var(--ease),box-shadow .2s}
+.tappa .card{background:#fff;border-radius:var(--r-card);padding:18px;border:1px solid var(--bordo-tenue);flex:1;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
 .tappa:hover .card{transform:translateY(-3px);box-shadow:var(--ombra)}
+/* le tappe aperte si vedono cliccabili: bordo, «Apri →» e freccia che si muove */
+.tappa .card{display:flex;flex-direction:column;position:relative}
+.tappa .piede{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.tappa .piede .apri{align-self:stretch;justify-content:space-between}
+.tappa .apri{font:700 13px/1 var(--sans);color:var(--blu-800);display:inline-flex;align-items:center;gap:6px;padding:7px 10px 7px 12px;border-radius:999px;background:var(--blu-50);border:1px solid var(--blu-100);transition:background .25s,color .25s,border-color .25s}
+.tappa .apri i{font-style:normal;transition:transform .25s var(--ease)}
+a.tappa .card{border-color:var(--blu-100);cursor:pointer}
+a.tappa:hover .card,a.tappa:focus-visible .card{border-color:var(--blu-800)}
+a.tappa:hover .apri,a.tappa:focus-visible .apri{background:var(--blu-800);border-color:var(--blu-800);color:#fff}
+a.tappa:hover .apri i{transform:translateX(4px)}
+a.tappa:focus-visible{outline:none}
+a.tappa:focus-visible .card{outline:3px solid var(--lilla-600);outline-offset:3px}
+.tappa.dopo .card{background:transparent;border-style:dashed;border-color:var(--bordo)}
 .tappa .fase{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lilla-600)}
 .tappa h3{font:800 17px/1.25 var(--sans);color:var(--blu-800);margin:8px 0 6px}
 .tappa p{font-size:14px;color:var(--testo-2);line-height:1.5}
-.tappa .st{margin-top:12px;font:700 12px/1 var(--sans);display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:999px;align-self:flex-start}
+.tappa .st{font:700 12px/1 var(--sans);display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:999px;align-self:flex-start}
 .st.ok{background:var(--protetto-bg);color:var(--protetto)}
 .st.wip{background:var(--lilla-50);color:var(--lilla-600)}
 .st.no{background:var(--neutro-100);color:var(--testo-2)}
@@ -244,6 +257,8 @@ footer a{color:#fff}
   .percorso{grid-template-columns:1fr;gap:12px}
   .percorso::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--bordo) 0 6px,transparent 6px 12px)}
   .tappa{flex-direction:row;gap:14px}
+  .tappa .piede{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .tappa .piede .apri{align-self:auto}
   .tappa .n{flex:none}
   .team{grid-template-columns:repeat(3,1fr)}
   .nav{display:none}
@@ -396,14 +411,14 @@ footer a{color:#fff}
     <div class="testa">
       <p class="eyebrow">Processo</p>
       <h2>Dalla ricerca al prototipo</h2>
-      <p class="lead">Cinque tappe, ognuna con il suo documento: slide, materiali e cosa abbiamo imparato.</p>
+      <p class="lead">Cinque tappe. Apri una tappa per sfogliare le sue slide e i link della consegna.</p>
     </div>
     <div class="percorso">
-      <a class="tappa" href="C1/"><span class="n">01</span><div class="card"><p class="fase">Capire</p><h3>Needfinding</h3><p>Sondaggio e interviste a utenti ed esperto.</p><span class="st ok">✓ Completata</span></div></a>
-      <a class="tappa" href="C2/"><span class="n">02</span><div class="card"><p class="fase">Definire</p><h3>Bisogni e idea</h3><p>Sessioni osservate, personas, scenari, nome.</p><span class="st ok">✓ Completata</span></div></a>
-      <a class="tappa" href="C3/"><span class="n">03</span><div class="card"><p class="fase">Ideare</p><h3>Task e primi prototipi</h3><p>Tre task, storyboard, due concept a confronto.</p><span class="st ok">✓ Completata</span></div></a>
-      <a class="tappa corso-attuale" href="C4/"><span class="n">04</span><div class="card"><p class="fase">Prototipare</p><h3>Prototipo raffinato</h3><p>Prototipo interattivo e scelte di design.</p><span class="st wip">● In corso</span></div></a>
-      <div class="tappa dopo"><span class="n">05</span><div class="card"><p class="fase">Valutare</p><h3>Valutazione</h3><p>Valutazione euristica e test con utenti.</p><span class="st no">Prossima</span></div></div>
+      <a class="tappa" href="C1/"><span class="n">01</span><div class="card"><p class="fase">Capire</p><h3>Needfinding</h3><p>Sondaggio e interviste a utenti ed esperto.</p><span class="piede"><span class="st ok">✓ Completata</span><span class="apri">Apri la consegna <i aria-hidden="true">→</i></span></span></div></a>
+      <a class="tappa" href="C2/"><span class="n">02</span><div class="card"><p class="fase">Definire</p><h3>Bisogni e idea</h3><p>Sessioni osservate, personas, scenari, nome.</p><span class="piede"><span class="st ok">✓ Completata</span><span class="apri">Apri la consegna <i aria-hidden="true">→</i></span></span></div></a>
+      <a class="tappa" href="C3/"><span class="n">03</span><div class="card"><p class="fase">Ideare</p><h3>Task e primi prototipi</h3><p>Tre task, storyboard, due concept a confronto.</p><span class="piede"><span class="st ok">✓ Completata</span><span class="apri">Apri la consegna <i aria-hidden="true">→</i></span></span></div></a>
+      <a class="tappa corso-attuale" href="C4/"><span class="n">04</span><div class="card"><p class="fase">Prototipare</p><h3>Prototipo raffinato</h3><p>Prototipo interattivo e scelte di design.</p><span class="piede"><span class="st wip">● In corso</span><span class="apri">Apri la consegna <i aria-hidden="true">→</i></span></span></div></a>
+      <div class="tappa dopo"><span class="n">05</span><div class="card"><p class="fase">Valutare</p><h3>Valutazione</h3><p>Valutazione euristica e test con utenti.</p><span class="piede"><span class="st no">Prossima</span></span></div></div>
     </div>
   </div>
 </section>
