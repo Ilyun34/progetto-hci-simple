@@ -102,6 +102,11 @@ footer a{color:#fff}
 .indice button:focus-visible{outline:3px solid var(--lilla-600);outline-offset:-3px}
 
 .palco{min-width:0}
+.wrap.larga{max-width:1440px}
+.wrap.larga>.blocchi,.wrap.larga>.vicine,.wrap.larga>.blocco-c{max-width:calc(var(--max) - 2 * var(--pad));margin-left:auto;margin-right:auto}
+.slide.piena{grid-template-columns:1fr}
+.slide.piena .palco{width:100%;max-width:max(640px,calc((100vh - 230px) * 16 / 9));margin:0 auto}
+.slide.piena .pellicola{justify-content:safe center}
 .schermo{position:relative;background:#fff;border-radius:var(--r-pannello);box-shadow:var(--ombra);border:1px solid var(--bordo-tenue);overflow:hidden;aspect-ratio:16/9;outline:none}
 .schermo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .schermo .carica{position:absolute;inset:0;display:grid;place-items:center;color:var(--testo-2);font-size:15px;background:#fff}

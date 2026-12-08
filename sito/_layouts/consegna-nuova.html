@@ -4,6 +4,7 @@
 {% assign dir = "/" | append: page.codice | append: "/" %}
 {% assign numero = page.codice | remove: "C" %}
 {% assign indice = site.data.slide[page.codice] %}
+{% assign laterale = true %}{% if page.indice_laterale == false %}{% assign laterale = false %}{% endif %}
 {% include slide.html codice=page.codice %}
 <html lang="it">
 <head>
@@ -73,11 +74,11 @@
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap{% unless laterale %} larga{% endunless %}">
 {% if slide %}
-{% capture titoli %}{% for cap in indice %}{% for s in cap.slide %}"{{ s.n }}":{{ s.titolo | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-  <div class="slide"{% unless indice %} style="grid-template-columns:1fr"{% endunless %} data-slide="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" data-titoli="&#123;{{ titoli | strip | escape }}&#125;">
-{% if indice %}
+{% capture titoli %}{% for cap in indice %}{% for s in cap.slide %}{% capture t %}{{ cap.capitolo }} · {{ s.titolo }}{% endcapture %}"{{ s.n }}":{{ t | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+  <div class="slide{% unless indice and laterale %} piena{% endunless %}" data-slide="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" data-titoli="&#123;{{ titoli | strip | escape }}&#125;">
+{% if indice and laterale %}
     <details class="indice" open aria-label="Indice delle slide">
       <summary><h2>Indice</h2></summary>
       <ol>
