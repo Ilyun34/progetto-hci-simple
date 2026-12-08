@@ -453,14 +453,28 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const btn=document.getElementById('proteggi'), dati=[...document.querySelectorAll('#bolla .dato')];
 const t=document.getElementById('barra-t'), s=document.getElementById('barra-s');
 let protetto=false;
-btn.addEventListener('click',()=>{
-  protetto=!protetto;
-  dati.forEach(d=>{d.textContent=protetto?d.dataset.p:d.dataset.v;d.classList.toggle('r',!protetto);d.classList.toggle('p',protetto)});
-  t.textContent=protetto?'2 dati protetti':'2 dati sensibili trovati';
-  s.textContent=protetto?'Il chatbot vedrà solo i segnaposto verdi':'Nomi di altre persone · Salute';
-  btn.textContent=protetto?'Togli protezione':'Proteggi';
-  btn.classList.toggle('sec',protetto);
-});
+function mostra(p){
+  dati.forEach(d=>{d.textContent=p?d.dataset.p:d.dataset.v;d.classList.toggle('r',!p);d.classList.toggle('p',p)});
+  t.textContent=p?'2 dati protetti':'2 dati sensibili trovati';
+  s.textContent=p?'Il chatbot vedrà solo i segnaposto verdi':'Nomi di altre persone · Salute';
+  btn.textContent=p?'Togli protezione':'Proteggi';
+  btn.classList.toggle('sec',p);
+}
+btn.addEventListener('click',()=>mostra(protetto=!protetto));
+// Il pannello ha già la misura della versione più grande: premendo il tasto non cambia altezza
+const bolla=document.getElementById('bolla'), testoBarra=t.parentElement;
+function misura(){
+  [bolla,testoBarra].forEach(e=>e.style.minHeight=''); btn.style.minWidth='';
+  let w=0,hB=0,hT=0;
+  for(const p of [false,true]){mostra(p);w=Math.max(w,btn.getBoundingClientRect().width);}
+  btn.style.minWidth=w+'px';
+  for(const p of [false,true]){mostra(p);hB=Math.max(hB,bolla.getBoundingClientRect().height);hT=Math.max(hT,testoBarra.getBoundingClientRect().height);}
+  mostra(protetto);
+  bolla.style.minHeight=hB+'px'; testoBarra.style.minHeight=hT+'px';
+}
+misura();
+document.fonts&&document.fonts.ready.then(misura);
+let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);attesaMisura=setTimeout(misura,150)});
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
