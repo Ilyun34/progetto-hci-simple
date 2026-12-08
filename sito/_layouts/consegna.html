@@ -77,6 +77,15 @@
   </div>
 </section>
 
+{% if page.in_breve %}
+<section class="wrap in-breve" aria-label="In breve">
+  <p class="eyebrow">In breve</p>
+  <div class="tre">
+    {% for b in page.in_breve %}<article class="punto"><span class="k">{{ forloop.index }}</span><h3>{{ b.titolo }}</h3><p>{{ b.testo }}</p></article>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap{% unless laterale %} larga{% endunless %}">
 {% if slide %}
 {% capture titoli %}{% for cap in indice %}{% for s in cap.slide %}{% capture t %}{{ cap.capitolo }} · {{ s.titolo }}{% endcapture %}"{{ s.n }}":{{ t | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
