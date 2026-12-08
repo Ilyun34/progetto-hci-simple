@@ -225,15 +225,19 @@ footer a{color:#fff}
 }
 
 /* --- Prova: mascotte che accompagna --- */
-.compagno{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:84px;aspect-ratio:131/56;z-index:20;pointer-events:none;visibility:hidden;transform-origin:0 0}
+.compagno{all:unset;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:76px;aspect-ratio:131/56;z-index:20;visibility:hidden;transform-origin:0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .compagno.attivo{visibility:visible}
-.compagno .alone-c{position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgb(155 105 198 / .28),transparent);opacity:0;transition:opacity .6s}
-.compagno.fermo .alone-c{opacity:1}
-.compagno .corpo{position:relative;width:100%;height:100%;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));box-shadow:0 30px 60px -20px rgb(5 34 73 / .55);display:flex;align-items:center;justify-content:center;gap:15%}
-.compagno.fermo .corpo{animation:galleggia 3.6s ease-in-out infinite;box-shadow:0 14px 26px -10px rgb(5 34 73 / .55)}
-@keyframes galleggia{50%{transform:translateY(-4px)}}
+.compagno .corpo{position:relative;width:100%;height:100%;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));display:flex;align-items:center;justify-content:center;gap:15%;box-shadow:0 30px 60px -20px rgb(5 34 73 / .55);transition:box-shadow .3s,transform .25s var(--ease)}
+.compagno.fermo .corpo{box-shadow:0 6px 14px -4px rgb(5 34 73 / .45),0 1px 3px rgb(5 34 73 / .25)}
+.compagno.fermo:hover .corpo{transform:translateY(-3px);box-shadow:0 10px 20px -6px rgb(5 34 73 / .5),0 1px 3px rgb(5 34 73 / .25)}
+.compagno:focus-visible .corpo{outline:3px solid var(--lilla-600);outline-offset:3px}
+.compagno .su{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);font:700 12px/1 var(--sans);color:var(--blu-800);background:#fff;padding:6px 9px;border-radius:999px;box-shadow:0 4px 12px -4px rgb(5 34 73 / .3);white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.compagno.fermo:hover .su,.compagno:focus-visible .su{opacity:1;transform:translate(-50%,0)}
 .compagno .corpo.batte .occhio{animation:batti .18s ease-in-out}
-@media (max-width:560px){.compagno{width:64px;right:16px;bottom:16px}}
+/* quando la mascotte parte, onde, alone e scritta del suo posto svaniscono e tornano con lei */
+.mascotte .onda,.mascotte .alone,.mascotte .stato{transition:opacity .5s}
+.mascotte.vuota .onda,.mascotte.vuota .alone,.mascotte.vuota .stato{opacity:0!important;animation-play-state:paused}
+@media (max-width:560px){.compagno{width:60px;right:16px;bottom:16px}}
 </style>
 </head>
 <body>
@@ -445,34 +449,48 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
   const casa=document.querySelector('.mascotte'), grande=document.getElementById('maschera');
   if(!casa||!grande) return;
   const ridotto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const c=document.createElement('div');
-  c.className='compagno'; c.setAttribute('aria-hidden','true');
-  c.innerHTML='<span class="alone-c"></span><div class="corpo"><span class="occhio"></span><span class="occhio"></span></div>';
+  const c=document.createElement('button');
+  c.type='button'; c.className='compagno'; c.setAttribute('aria-label','Torna all\'inizio della pagina');
+  c.innerHTML='<span class="su" aria-hidden="true">↑ Torna su</span><span class="corpo"><span class="occhio"></span><span class="occhio"></span></span>';
   document.body.append(c);
   const corpo=c.querySelector('.corpo'), occhiC=[...c.querySelectorAll('.occhio')];
-  let fuori=false, anim=null;
-  const naturale=()=>{anim&&anim.cancel();anim=null;return c.getBoundingClientRect();};
-  const verso=(r,fin)=>`translate(${r.left-fin.left}px,${r.top-fin.top}px) scale(${r.width/fin.width},${r.height/fin.height})`;
+  let fuori=false, giro=0;
+  const easing=t=>1-Math.pow(1-t,3);
+  // Il volo si ricalcola a ogni fotogramma: segue la mascotte grande anche mentre la pagina scorre
+  function vola(daGrande, durata, fine){
+    const mio=++giro;
+    c.style.transform='none';
+    const nat=c.getBoundingClientRect();
+    const t0=performance.now();
+    const passo=now=>{
+      if(mio!==giro) return;
+      const g=grande.getBoundingClientRect();
+      let p=Math.min(1,(now-t0)/durata), k=easing(p);
+      if(!daGrande) k=1-k;            // ritorno: dalla posizione piccola a quella grande
+      const x=g.left+(nat.left-g.left)*k, y=g.top+(nat.top-g.top)*k;
+      const w=g.width+(nat.width-g.width)*k, h=g.height+(nat.height-g.height)*k;
+      c.style.transform=`translate(${x-nat.left}px,${y-nat.top}px) scale(${w/nat.width},${h/nat.height})`;
+      if(p<1) requestAnimationFrame(passo); else fine&&fine();
+    };
+    requestAnimationFrame(passo);
+  }
   function stacca(animato){
     fuori=true;
-    const fin=naturale(), da=grande.getBoundingClientRect();
-    grande.style.visibility='hidden';
+    grande.style.visibility='hidden'; casa.classList.add('vuota');
     c.classList.add('attivo'); c.classList.remove('fermo');
-    if(!animato||ridotto){c.classList.add('fermo');return;}
-    anim=c.animate([{transform:verso(da,fin)},{transform:'none'}],{duration:750,easing:'cubic-bezier(.2,.8,.2,1)'});
-    anim.onfinish=()=>{anim=null;c.classList.add('fermo');};
+    if(!animato||ridotto){giro++;c.style.transform='none';c.classList.add('fermo');return;}
+    vola(true,700,()=>{c.style.transform='none';c.classList.add('fermo');});
   }
   function torna(){
     fuori=false;
-    c.classList.remove('fermo');
-    const fin=naturale(), a=grande.getBoundingClientRect();
-    const fine=()=>{c.classList.remove('attivo');grande.style.visibility='';if(anim){anim.cancel();anim=null;}};
-    if(ridotto){fine();return;}
-    anim=c.animate([{transform:'none'},{transform:verso(a,fin)}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
-    anim.onfinish=fine;
+    c.classList.remove('fermo'); casa.classList.remove('vuota');
+    const fine=()=>{c.classList.remove('attivo');c.style.transform='none';grande.style.visibility='';};
+    if(ridotto){giro++;fine();return;}
+    vola(false,600,fine);
   }
+  c.addEventListener('click',()=>scrollTo({top:0,behavior:ridotto?'auto':'smooth'}));
   let primo=true;
-  // si stacca appena la mascotte grande arriva sotto la barra in alto, torna quando è di nuovo tutta visibile
+  // si stacca quando la mascotte grande arriva sotto la barra in alto, torna quando è di nuovo tutta visibile
   new IntersectionObserver(([e])=>{
     const visibile=e.isIntersecting&&e.intersectionRatio>=.98;
     if(!visibile&&!fuori) stacca(!primo);
