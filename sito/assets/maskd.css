@@ -35,9 +35,10 @@ h2{font-size:clamp(32px,4.2vw,50px);margin:.35em 0 .35em;letter-spacing:-.01em}
 .corso img{height:32px;width:auto}
 .corso span{padding-left:20px;border-left:1.5px solid rgb(6 45 97 / .18);font:600 12px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#1F5FA8}
 
-.top{position:sticky;top:0;z-index:10;background:rgb(241 245 253 / .8);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
-.top.scrolled{border-color:var(--bordo-tenue);background:rgb(255 255 255 / .85)}
-.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+/* barra a capsula che galleggia sopra la pagina (variante C scelta dal gruppo) */
+.top{position:sticky;top:0;z-index:10;padding-top:12px}
+.top .wrap{display:flex;align-items:center;gap:24px;width:min(1200px,calc(100% - 32px));height:60px;padding:0 8px 0 22px;background:rgb(255 255 255 / .42);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgb(255 255 255 / .75);border-radius:999px;box-shadow:0 10px 30px -16px rgb(5 34 73 / .3);transition:background .2s}
+.top.scrolled .wrap{background:rgb(255 255 255 / .7)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand .mini{width:42px;height:18px;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));box-shadow:0 4px 10px -4px rgb(5 34 73 / .55);display:flex;align-items:center;justify-content:center;gap:6px;transform:translateY(2px)}
 .brand .mini span{width:6px;height:6px;border-radius:50%;background:#fff}
