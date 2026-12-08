@@ -179,12 +179,14 @@ section.blocco{padding:clamp(72px,9vw,120px) 0}
 .lista span{font-size:15px;color:var(--testo-2)}
 
 /* Team */
-.team{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:48px}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:44px;max-width:900px}
 .persona{text-align:center}
-.foto{aspect-ratio:1;width:min(100%,184px);margin:0 auto 18px;border-radius:50%;background:var(--blu-100);overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--blu-800),0 18px 34px -18px rgb(5 34 73 / .45)}
+.foto{aspect-ratio:1;width:min(100%,112px);margin:0 auto 14px;border-radius:50%;background:var(--blu-100);overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--bordo),0 14px 26px -16px rgb(5 34 73 / .45);transition:transform .35s var(--ease),box-shadow .35s}
 .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.persona:hover .foto img{transform:scale(1.04)}
-.persona b{display:block;color:var(--blu-800);font-size:16px;font-weight:700}
+.persona:hover .foto,.persona:active .foto{transform:translateY(-4px);box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--lilla-600),0 20px 30px -16px rgb(5 34 73 / .5)}
+.persona:hover .foto img{transform:scale(1.06)}
+.persona b{display:block;color:var(--blu-800);font-size:15px;font-weight:700;line-height:1.3;transition:color .3s}
+.persona:hover b{color:var(--lilla-600)}
 
 footer{background:var(--blu-900);color:#c4cee3;padding:56px 0 48px;font-size:15px}
 footer .riga{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
@@ -197,8 +199,38 @@ footer .loghi span{padding-left:16px;border-left:1px solid rgb(255 255 255 / .25
 footer .sotto{margin-top:32px;padding-top:24px;border-top:1px solid rgb(255 255 255 / .12);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px}
 footer a{color:#fff}
 
-.rivela{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rivela.vista{opacity:1;transform:none}
+/* Comparsa allo scorrimento, nei due sensi: scendendo gli elementi salgono dal basso, risalendo scendono dall'alto.
+   Quando escono dallo schermo tornano nascosti, così la comparsa si ripete. --i = ordine dentro il gruppo */
+:root{--tr-anima:opacity .6s var(--ease),translate .8s var(--ease),scale .8s var(--ease),rotate .8s var(--ease)}
+.anima{opacity:0;translate:0 var(--da,32px);scale:.98;transition:var(--tr-anima)}
+.anima.su{--da:-32px}
+.anima.vista{opacity:1;translate:none;scale:none;rotate:none}
+.anima.vista:not(.fatto){transition-delay:calc(var(--i,0) * 90ms)}
+.telefono.anima{translate:-48px 0;rotate:-5deg;scale:.96}
+.persona.anima{scale:.85}
+.numeri.anima,.percorso.anima{translate:none;scale:none}
+.percorso::before{transform-origin:left;transition:transform 1.2s var(--ease) .2s}
+.percorso.anima:not(.vista)::before{transform:scaleX(0)}
+
+/* Pannelli che reagiscono al passaggio del mouse (e al tocco) */
+.passo,.bisogno,.numero,.lista li{transition:var(--tr-anima),transform .3s var(--ease),box-shadow .3s,background .3s,border-color .3s}
+.passo:hover,.passo:active{transform:translateY(-6px);background:#fff;border-color:var(--blu-100);box-shadow:0 24px 40px -24px rgb(5 34 73 / .35)}
+.passo .num{transition:letter-spacing .3s var(--ease)}
+.passo:hover .num{letter-spacing:.3em}
+.passo .mock{transition:transform .3s var(--ease),box-shadow .3s}
+.passo:hover .mock{transform:scale(1.03);box-shadow:0 10px 20px -14px rgb(5 34 73 / .35)}
+.bisogno:hover,.bisogno:active{transform:translateY(-6px);border-color:var(--blu-100);box-shadow:0 24px 40px -24px rgb(5 34 73 / .35)}
+.bisogno .ico{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bisogno:hover .ico{transform:scale(1.15) rotate(-8deg)}
+.numero:hover{background:var(--blu-50)}
+.numero b{transition:color .3s,transform .3s var(--ease);transform-origin:left bottom}
+.numero:hover b{color:var(--lilla-600);transform:scale(1.06)}
+.lista li:hover,.lista li:active{transform:translateX(6px);border-color:var(--blu-100);box-shadow:0 14px 26px -20px rgb(5 34 73 / .4)}
+.lista .k{transition:background .3s,color .3s}
+.lista li:hover .k{background:var(--blu-800);color:#fff}
+.tappa .n{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tappa:hover .n,.tappa:active .n{transform:scale(1.12)}
+.tappa:active .card{transform:translateY(-3px);box-shadow:var(--ombra)}
 
 @media (max-width:960px){
   .hero .intro,.proto .wrap,.demo-card{grid-template-columns:1fr}
@@ -230,7 +262,8 @@ footer a{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rivela{opacity:1;transform:none}
+  .anima{opacity:1!important;translate:none!important;scale:none!important;rotate:none!important}
+  .percorso::before{transform:none!important}
 }
 
 /* --- Mascotte che accompagna: scorrendo si stacca e resta in basso a destra; un clic riporta in cima --- */
@@ -295,7 +328,7 @@ footer a{color:#fff}
     </div>
   </div>
 
-  <div class="wrap demo rivela">
+  <div class="wrap demo">
     <div class="demo-card">
       <div class="spiega">
         <p class="eyebrow">Prova tu</p>
@@ -319,7 +352,7 @@ footer a{color:#fff}
 </section>
 
 <section class="blocco bianco" id="come-funziona">
-  <div class="wrap rivela">
+  <div class="wrap">
     <div class="testa centro">
       <p class="eyebrow">Come funziona</p>
       <h2>Tre passi, dentro la chat che usi già</h2>
@@ -337,7 +370,7 @@ footer a{color:#fff}
 </section>
 
 <section class="blocco" id="perche">
-  <div class="wrap rivela">
+  <div class="wrap">
     <div class="testa">
       <p class="eyebrow">Perché</p>
       <h2>Lo sappiamo, ma lo facciamo lo stesso</h2>
@@ -359,7 +392,7 @@ footer a{color:#fff}
 </section>
 
 <section class="blocco bianco" id="processo">
-  <div class="wrap rivela">
+  <div class="wrap">
     <div class="testa">
       <p class="eyebrow">Processo</p>
       <h2>Dalla ricerca al prototipo</h2>
@@ -375,8 +408,8 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="blocco proto" id="prototipo">
-  <div class="wrap rivela">
+<section class="blocco proto" id="prototipo" data-centra>
+  <div class="wrap">
     <div class="telefono"><img src="sito/assets/img/telefono-home.webp" alt="Schermata principale dell'app Maskd: la mascotte, il messaggio Sei protetto, 23 dati e 4 file protetti, e le voci Cosa proteggo, Le mie parole e Storico." width="390" height="804"></div>
     <div>
       <p class="eyebrow">Prototipo</p>
@@ -393,7 +426,7 @@ footer a{color:#fff}
 </section>
 
 <section class="blocco bianco" id="team">
-  <div class="wrap rivela">
+  <div class="wrap">
     <div class="testa">
       <p class="eyebrow">Team</p>
       <h2>Chi ha progettato Maskd</h2>
@@ -523,8 +556,58 @@ misura();
 document.fonts&&document.fonts.ready.then(misura);
 let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);attesaMisura=setTimeout(misura,150)});
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
+// I link interni (#come-funziona, #prototipo…) portano la sezione al centro dello schermo, sotto la barra in alto
+(()=>{
+  const lento=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function centra(id,liscio){
+    const sez=document.getElementById(id); if(!sez) return false;
+    const cont=sez.querySelector(':scope > .wrap')||sez;
+    const r=cont.getBoundingClientRect(), barra=document.getElementById('top').offsetHeight+8;   // la barra resta in alto mentre si scorre
+    const spazio=innerHeight-barra;
+    const tolleranza='centra' in sez.dataset?160:0;   // data-centra: anche se sfora di poco resta centrata (es. telefono + testo)
+    let y=scrollY+r.top-barra-(r.height<spazio+tolleranza?(spazio-r.height)/2:8);
+    y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));
+    scrollTo({top:y,behavior:liscio&&!lento?'smooth':'auto'});
+    return true;
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey) return;
+    const id=decodeURIComponent(a.getAttribute('href').slice(1));
+    if(id&&centra(id,true)){e.preventDefault();history.pushState(null,'','#'+id);}
+  });
+  addEventListener('popstate',()=>{if(location.hash) centra(decodeURIComponent(location.hash.slice(1)),true);});
+  if(location.hash) addEventListener('load',()=>setTimeout(()=>centra(decodeURIComponent(location.hash.slice(1)),false),50));
+})();
+
+// Comparsa allo scorrimento (nei due sensi, si ripete ogni volta)
+(()=>{
+  const gruppi=['.demo-card','.testa','.passi3 > *','.numeri','.bisogni > *','.percorso','.percorso > *','.telefono','.proto .wrap > div:last-child > *','.team > *'];
+  const el=[];
+  gruppi.forEach(sel=>document.querySelectorAll(sel).forEach(e=>{
+    if(el.includes(e)) return;
+    const fratelli=[...e.parentElement.children].filter(x=>x.matches(sel));
+    e.style.setProperty('--i',Math.max(0,fratelli.indexOf(e)));
+    e.classList.add('anima'); el.push(e);
+  }));
+  // numeri che contano da zero quando compaiono
+  const conta=n=>{const b=n.querySelector('b'),fine=parseInt(b.dataset.v||(b.dataset.v=b.textContent)),suff=b.dataset.v.replace(/\d+/,''),t0=performance.now();
+    const f=now=>{const k=Math.min(1,(now-t0)/1100),v=Math.round(fine*(1-Math.pow(1-k,3)));b.textContent=v+suff;if(k<1&&n.closest('.vista'))requestAnimationFrame(f);else b.textContent=b.dataset.v;};
+    requestAnimationFrame(f);};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const t=e.target;
+    if(e.isIntersecting){
+      if(t.classList.contains('vista')) return;
+      t.classList.toggle('su',e.boundingClientRect.top<(e.rootBounds?e.rootBounds.top:0)+1);
+      void t.offsetWidth; t.classList.add('vista');
+      clearTimeout(t._fatto); t._fatto=setTimeout(()=>t.classList.add('fatto'),(+getComputedStyle(t).getPropertyValue('--i')||0)*90+850);   // poi il passaggio del mouse risponde subito
+      if(t.classList.contains('numeri')) t.querySelectorAll('.numero').forEach(conta);
+    }else{
+      clearTimeout(t._fatto); t.classList.remove('vista','fatto');
+      t.classList.toggle('su',e.boundingClientRect.bottom<=(e.rootBounds?e.rootBounds.top:0)+1);   // uscito in alto: rientrerà dall'alto
+    }
+  }),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+  el.forEach(e=>io.observe(e));
+})();
 
 // --- La mascotte si stacca e ti accompagna in basso a destra ---
 (()=>{
