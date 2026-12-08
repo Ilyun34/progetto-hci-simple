@@ -1,11 +1,16 @@
-# Elenco delle consegne mostrate in home.
+# Elenco delle consegne.
+# fase = tappa del processo; stato = consegnata / in corso (compare nella pagina della consegna).
 # Per una nuova consegna: aggiungi un blocco qui sotto e crea la cartella (es. C3/) con un index.html
 # che contiene solo le righe di intestazione, come C2/index.html.
 - codice: C1
+  fase: Capire
+  stato: consegnata
   titolo: Needfinding
   descrizione: Dominio, target, sondaggio e 5 interviste (4 utenti e un esperto).
 
 - codice: C2
+  fase: Definire
+  stato: consegnata
   titolo: Raffinamento e focus
   descrizione: Attività con gli utenti, bisogni, personas e scenari, idea e value proposition.
   scadenza: 26/10/2026
@@ -21,6 +26,8 @@
     - titolo: Nome e value proposition
 
 - codice: C3
+  fase: Ideare
+  stato: consegnata
   titolo: Task, storyboard e primi prototipi
   descrizione: Tre task con analisi gerarchica, storyboard, modalità di interazione e due prototipi lo-fi in Figma.
   scadenza: 16/11/2026
@@ -39,6 +46,8 @@
       dettaglio: Pro, contro e motivazione
 
 - codice: C4
+  fase: Prototipare
+  stato: in corso
   titolo: Raffinamento del prototipo
   descrizione: Prototipo interattivo raffinato in Figma, navigabile da un valutatore esterno, con le scelte di design e la guida per la valutazione euristica.
   scadenza: 09/12/2026

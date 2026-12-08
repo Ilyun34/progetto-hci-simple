@@ -1,0 +1,47 @@
+# Indice delle slide della C3: capitoli e titolo di ogni slide (numero = pagina del PDF).
+- capitolo: Introduzione
+  slide:
+    - { n: 1, titolo: "Task, storyboard e prototipi" }
+    - { n: 2, titolo: "Il gruppo e la value proposition" }
+- capitolo: Dallo scenario ai task
+  slide:
+    - { n: 3, titolo: "Personas e scenari" }
+    - { n: 4, titolo: "Dagli scenari ai task" }
+- capitolo: Task semplice
+  slide:
+    - { n: 5, titolo: "Identificazione del task" }
+    - { n: 6, titolo: "Hierarchical Task Analysis" }
+    - { n: 7, titolo: "Task Description Hierarchy" }
+- capitolo: Task moderato
+  slide:
+    - { n: 8, titolo: "Identificazione del task" }
+    - { n: 9, titolo: "Hierarchical Task Analysis" }
+    - { n: 10, titolo: "Task Description Hierarchy" }
+- capitolo: Task complesso
+  slide:
+    - { n: 11, titolo: "Identificazione del task" }
+    - { n: 12, titolo: "Hierarchical Task Analysis" }
+    - { n: 13, titolo: "Task Description Hierarchy" }
+    - { n: 14, titolo: "Recap dei task e problemi" }
+- capitolo: Storyboard
+  slide:
+    - { n: 15, titolo: "Scenari dei task" }
+    - { n: 16, titolo: "I bisogni nello storyboard" }
+    - { n: 17, titolo: "Punti di forza e di debolezza" }
+- capitolo: Prototipo 1 · Tastiera
+  slide:
+    - { n: 18, titolo: "Scelta del dispositivo" }
+    - { n: 19, titolo: "Tastiera intelligente e documenti" }
+    - { n: 20, titolo: "Task semplice" }
+    - { n: 21, titolo: "Task moderato" }
+    - { n: 22, titolo: "Task complesso" }
+- capitolo: Prototipo 2 · Agente
+  slide:
+    - { n: 23, titolo: "Agente conversazionale" }
+    - { n: 24, titolo: "Paulo, la agent persona" }
+    - { n: 25, titolo: "User journey" }
+- capitolo: La scelta
+  slide:
+    - { n: 26, titolo: "Pro e contro: tastiera e agente" }
+    - { n: 27, titolo: "Prototipi a confronto" }
+    - { n: 28, titolo: "Il prototipo scelto" }

@@ -1,0 +1,200 @@
+<!doctype html>
+{% assign info = site.data.consegne | where: "codice", page.codice | first %}
+{% assign base = "../" %}
+{% assign dir = "/" | append: page.codice | append: "/" %}
+{% assign numero = page.codice | remove: "C" %}
+{% assign indice = site.data.slide[page.codice] %}
+{% include slide.html codice=page.codice %}
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · Maskd</title>
+{% if page.anteprima %}<meta name="robots" content="noindex">{% endif %}
+<meta name="description" content="{{ page.lead | default: info.descrizione | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ base }}sito/assets/maskd.css">
+{% if slide %}<link rel="modulepreload" href="{{ base }}sito/assets/slide-viewer.js">{% endif %}
+</head>
+<body>
+<div class="aloni" aria-hidden="true"><i class="l"></i><i class="b"></i></div>
+
+<div class="corso">
+  <div class="wrap">
+    <img src="{{ base }}sito/assets/img/polimi-hint-120.png" alt="Politecnico di Milano · HINT" width="194" height="32">
+    <span>Fondamenti di<br>Human-Computer Interaction</span>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="{{ base }}" aria-label="Maskd, torna alla home"><span class="mini" aria-hidden="true"><span></span><span></span></span><b>maskd</b></a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="{{ base }}#come-funziona">Come funziona</a>
+      <a href="{{ base }}#perche">Perché</a>
+      <a href="{{ base }}#processo">Processo</a>
+      <a href="{{ base }}#prototipo">Prototipo</a>
+      <a href="{{ base }}#team">Team</a>
+    </nav>
+    <a class="btn pieno" href="{{ base }}#prototipo">Prova il prototipo</a>
+  </div>
+</header>
+
+<main>
+<section class="c-hero">
+  <div class="wrap">
+    <div class="briciole">
+      <a href="{{ base }}">Home</a><span aria-hidden="true">/</span><a href="{{ base }}#processo">Processo</a><span aria-hidden="true">/</span><span>Consegna {{ numero }}</span>
+      <nav class="schede" aria-label="Consegne">
+{% for c in site.data.consegne %}
+        <a href="{{ base }}{{ c.codice }}/"{% if c.codice == page.codice %} aria-current="page"{% endif %}>{{ c.codice }}</a>
+{% endfor %}
+{% assign ultime = site.data.consegne | size %}{% for n in (ultime..4) %}{% assign k = n | plus: 1 %}<span title="Non ancora pubblicata">C{{ k }}</span>{% endfor %}
+      </nav>
+    </div>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Consegna {{ numero }}{% if info.fase %} · {{ info.fase }}{% endif %}</p>
+        <h1>{{ info.titolo }}</h1>
+        <p class="lead">{{ page.lead | default: info.descrizione }}</p>
+        <div class="meta">
+{% if info.stato == "consegnata" %}<span class="ok">✓ Consegnata</span>{% elsif info.stato %}<span class="wip">● {{ info.stato | capitalize }}</span>{% endif %}
+{% if info.scadenza %}<span>Scadenza {{ info.scadenza }}</span>{% endif %}
+{% if indice %}{% assign ultimo = indice | last %}{% assign ultima = ultimo.slide | last %}<span>{{ ultima.n }} slide</span>{% endif %}
+        </div>
+      </div>
+      <div class="azioni">
+{% if page.link %}{% assign l0 = page.link | first %}<a class="btn pieno" href="{{ l0.url }}" target="_blank" rel="noopener">{{ l0.titolo }} ↗</a>{% endif %}
+{% if slide %}<a class="btn vuoto" href="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" download>Scarica il PDF</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+{% if slide %}
+{% capture titoli %}{% for cap in indice %}{% for s in cap.slide %}"{{ s.n }}":{{ s.titolo | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+  <div class="slide"{% unless indice %} style="grid-template-columns:1fr"{% endunless %} data-slide="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" data-titoli="&#123;{{ titoli | strip | escape }}&#125;">
+{% if indice %}
+    <details class="indice" open aria-label="Indice delle slide">
+      <summary><h2>Indice</h2></summary>
+      <ol>
+{% for cap in indice %}
+        <li class="cap">{{ cap.capitolo }}</li>
+{% for s in cap.slide %}
+        <li><button type="button" data-pagina="{{ s.n }}"><span class="n">{{ s.n }}</span><span>{{ s.titolo }}</span></button></li>
+{% endfor %}
+{% endfor %}
+      </ol>
+    </details>
+{% endif %}
+    <div class="palco">
+      <div class="schermo" tabindex="0" aria-label="Slide della consegna {{ numero }}: usa le frecce per scorrerle">
+        <canvas aria-hidden="true"></canvas>
+        <div class="link"></div>
+        <button class="zona prec" type="button" tabindex="-1" aria-label="Slide precedente"></button>
+        <button class="zona succ" type="button" tabindex="-1" aria-label="Slide successiva"></button>
+        <div class="carica">Carico le slide…</div>
+      </div>
+      <div class="comandi">
+        <button class="tondo" type="button" data-azione="prec" aria-label="Slide precedente"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <span class="contatore" aria-live="polite">1</span>
+        <button class="tondo" type="button" data-azione="succ" aria-label="Slide successiva"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        <span class="titolo-slide"></span>
+        <button class="tondo" type="button" data-azione="intero" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+        <a class="tondo" href="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" download aria-label="Scarica il PDF" title="Scarica il PDF"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg></a>
+      </div>
+      <div class="pellicola" aria-label="Tutte le slide"></div>
+    </div>
+  </div>
+{% else %}
+  <div class="blocco-c"><h3>Slide</h3><p>In preparazione{% if info.scadenza %}: la consegna è prevista entro il {{ info.scadenza }}{% endif %}.</p></div>
+{% endif %}
+
+{% comment %}Link e materiali (tutti i file della cartella, raggruppati per sottocartella).{% endcomment %}
+{% assign gruppi = "" %}
+{% for f in site.static_files %}
+  {% assign inizio = f.path | slice: 0, dir.size %}
+  {% if inizio == dir %}
+    {% assign resto = f.path | remove_first: dir %}
+    {% if resto != slide %}
+      {% if resto contains "/" %}{% assign g = resto | split: "/" | first %}{% else %}{% assign g = "Altri file" %}{% endif %}
+      {% assign gruppi = gruppi | append: g | append: "|" %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% assign gruppi = gruppi | split: "|" | uniq %}
+{% if page.link or gruppi.size > 0 %}
+  <div class="blocchi">
+{% if page.link %}
+    <div class="blocco-c">
+      <h3>Prototipi e link</h3>
+      <ul class="voci">
+{% for l in page.link %}
+        <li><a href="{{ l.url }}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M10 14 21 3M15 3h6v6M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span><span><b>{{ l.titolo }}</b><small>{{ l.tipo | default: "Link" }}</small></span></a></li>
+{% endfor %}
+      </ul>
+    </div>
+{% endif %}
+{% for g in gruppi %}
+    <div class="blocco-c">
+      <h3>{{ g }}</h3>
+      <ul class="voci">
+{% for f in site.static_files %}
+  {% assign inizio = f.path | slice: 0, dir.size %}
+  {% if inizio == dir %}
+    {% assign resto = f.path | remove_first: dir %}
+    {% if resto contains "/" %}{% assign fg = resto | split: "/" | first %}{% else %}{% assign fg = "Altri file" %}{% endif %}
+    {% if fg == g and resto != slide %}
+      {% assign ext = f.extname | downcase | remove: "." %}
+      {% case ext %}
+        {% when "jpg", "jpeg", "png", "gif", "webp", "heic" %}{% assign tipo = "Foto" %}{% assign ico = "M4 5h16v14H4zM4 15l4-4 5 5M14 13l2-2 4 4" %}
+        {% when "mp4", "mov", "webm", "m4v" %}{% assign tipo = "Video" %}{% assign ico = "M4 5h12v14H4zM16 10l5-3v10l-5-3" %}
+        {% when "mp3", "m4a", "wav" %}{% assign tipo = "Audio" %}{% assign ico = "M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z" %}
+        {% else %}{% assign tipo = ext | upcase %}{% assign ico = "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6" %}
+      {% endcase %}
+      {% assign nome = page.etichette[f.basename] | default: f.basename %}
+      {% assign meta = page.categorie[f.basename] %}
+        <li><a href="{{ base }}{{ page.codice }}/{{ resto | uri_escape }}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="{{ ico }}"/></svg></span><span><b>{{ nome }}</b><small>{% if meta %}{{ meta }} · {% endif %}{{ tipo }}</small></span></a></li>
+    {% endif %}
+  {% endif %}
+{% endfor %}
+      </ul>
+    </div>
+{% endfor %}
+  </div>
+{% endif %}
+
+{% assign pos = 0 %}{% for c in site.data.consegne %}{% if c.codice == page.codice %}{% assign pos = forloop.index0 %}{% endif %}{% endfor %}
+{% assign ip = pos | minus: 1 %}{% assign is = pos | plus: 1 %}
+  <nav class="vicine" aria-label="Altre consegne">
+{% if pos > 0 %}{% assign cp = site.data.consegne[ip] %}<a href="{{ base }}{{ cp.codice }}/"><small>← Consegna {{ cp.codice | remove: "C" }}</small><b>{{ cp.titolo }}</b></a>{% endif %}
+{% assign cs = site.data.consegne[is] %}{% if cs %}<a class="dopo" href="{{ base }}{{ cs.codice }}/"><small>Consegna {{ cs.codice | remove: "C" }} →</small><b>{{ cs.titolo }}</b></a>{% endif %}
+  </nav>
+</section>
+</main>
+
+<footer style="margin-top:96px">
+  <div class="wrap">
+    <div class="riga">
+      <a class="brand" href="{{ base }}"><span class="mini" aria-hidden="true"><span></span><span></span></span><b>maskd</b></a>
+      <div class="loghi">
+        <img src="{{ base }}sito/assets/img/polimi-hint-120.png" alt="Politecnico di Milano · HINT" width="182" height="30">
+        <span>Fondamenti di<br>Human-Computer Interaction</span>
+      </div>
+    </div>
+    <div class="sotto">
+      <span>Gruppo SIMPLE · Politecnico di Milano · a.a. 2026-27</span>
+      <a href="https://github.com/Ilyun34/progetto-hci-simple">Repository ↗</a>
+    </div>
+  </div>
+</footer>
+<script>
+const barraTop=document.getElementById('top');
+addEventListener('scroll',()=>barraTop.classList.toggle('scrolled',scrollY>80),{passive:true});
+</script>
+{% if slide %}<script type="module" src="{{ base }}sito/assets/slide-viewer.js"></script>{% endif %}
+</body>
+</html>
