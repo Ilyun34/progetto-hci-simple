@@ -3,7 +3,7 @@
   const ridotto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Onda sui tasti ----------
-  const TASTI = ".btn:not(.spento), .barra button, .scelte button, .tondo, .schede a";
+  const TASTI = ".btn:not(.spento), .barra button, .scelte button, .tondo, .schede a, .percorso a.tappa";
   function prepara(n) {
     if (n.classList.contains("onda")) return;
     n.classList.add("onda");
