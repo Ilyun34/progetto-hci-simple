@@ -1,0 +1,29 @@
+# Indice delle slide della C1: capitoli e titolo di ogni slide (numero = pagina del PDF).
+- capitolo: Introduzione
+  slide:
+    - { n: 1, titolo: "Privacy e AI: efficienza contro sicurezza" }
+    - { n: 2, titolo: "Il gruppo SIMPLE" }
+- capitolo: Dominio e target
+  slide:
+    - { n: 3, titolo: "Dominio di interesse" }
+    - { n: 4, titolo: "Perché questo dominio" }
+    - { n: 5, titolo: "Scelta del target" }
+- capitolo: Interviste
+  slide:
+    - { n: 6, titolo: "Metodologia della ricerca" }
+    - { n: 7, titolo: "Organizzazione delle interviste" }
+    - { n: 8, titolo: "Tematiche" }
+    - { n: 9, titolo: "Argomenti delle interviste" }
+    - { n: 10, titolo: "Contesto visivo e artefatti" }
+    - { n: 11, titolo: "Intervista all'esperto (P5)" }
+    - { n: 12, titolo: "Interviste a P2 e P3" }
+    - { n: 13, titolo: "Interviste a P4 e P1" }
+    - { n: 14, titolo: "Citazioni: fretta e comodità" }
+    - { n: 15, titolo: "Citazioni: soluzioni adottate" }
+- capitolo: Sintesi
+  slide:
+    - { n: 16, titolo: "Sintesi delle evidenze" }
+    - { n: 17, titolo: "Sintesi delle evidenze (2)" }
+    - { n: 18, titolo: "Initial mapping" }
+    - { n: 19, titolo: "I bisogni degli utenti" }
+    - { n: 20, titolo: "Passi futuri" }

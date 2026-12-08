@@ -1,0 +1,38 @@
+# Indice delle slide della C2: capitoli e titolo di ogni slide (numero = pagina del PDF).
+- capitolo: Introduzione
+  slide:
+    - { n: 1, titolo: "Attività e focus group" }
+    - { n: 2, titolo: "Il gruppo e il dominio" }
+- capitolo: Attività di needfinding
+  slide:
+    - { n: 3, titolo: "Descrizione dell'attività" }
+    - { n: 4, titolo: "Materiale fornito" }
+    - { n: 5, titolo: "Gruppo 1" }
+    - { n: 6, titolo: "Gruppo 2" }
+    - { n: 7, titolo: "Gruppo 3" }
+- capitolo: Dai dati ai bisogni
+  slide:
+    - { n: 8, titolo: "Mappatura delle evidenze" }
+    - { n: 9, titolo: "La lavagna completa" }
+    - { n: 10, titolo: "Raggruppamento per temi" }
+    - { n: 11, titolo: "I 4 macro-temi" }
+    - { n: 12, titolo: "Sintesi dei bisogni" }
+    - { n: 13, titolo: "I 4 bisogni chiave" }
+- capitolo: Personas
+  slide:
+    - { n: 14, titolo: "Dai bisogni alle personas" }
+    - { n: 15, titolo: "Fabrizio · Rapidità" }
+    - { n: 16, titolo: "Elena · Accuratezza" }
+    - { n: 17, titolo: "Valerio · Automazione" }
+    - { n: 18, titolo: "Beatrice · Accessibilità" }
+- capitolo: Soluzioni
+  slide:
+    - { n: 19, titolo: "Il brainstorming" }
+    - { n: 20, titolo: "Idee per Rapidità e Accuratezza" }
+    - { n: 21, titolo: "Idee per Automazione e Accessibilità" }
+    - { n: 22, titolo: "Il metodo delle 4 categorie" }
+    - { n: 23, titolo: "Conteggio e votazione" }
+    - { n: 24, titolo: "La soluzione" }
+- capitolo: Maskd
+  slide:
+    - { n: 25, titolo: "Nome e value proposition" }
