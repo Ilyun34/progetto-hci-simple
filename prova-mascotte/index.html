@@ -475,7 +475,7 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
   document.body.append(c);
   const corpo=c.querySelector('.corpo'), occhiC=[...c.querySelectorAll('.occhio')];
   let fuori=false, giro=0;
-  const outBack=t=>{const k=1.35;return 1+(k+1)*Math.pow(t-1,3)+k*Math.pow(t-1,2);};   // arrivo con un piccolo rimbalzo
+  const outCubic=t=>1-Math.pow(1-t,3);                                             // arrivo: frena senza uscire dallo schermo
   const inOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;                              // ritorno morbido
   // Il volo si ricalcola a ogni fotogramma: segue la mascotte grande anche mentre la pagina scorre
   function vola(daGrande, durata, fine){
@@ -486,7 +486,7 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
     const passo=now=>{
       if(mio!==giro) return;
       const g=grande.getBoundingClientRect();
-      let p=Math.min(1,(now-t0)/durata), k=daGrande?outBack(p):1-inOut(p);
+      let p=Math.min(1,(now-t0)/durata), k=daGrande?outCubic(p):1-inOut(p);
       const x=g.left+(nat.left-g.left)*k, y=g.top+(nat.top-g.top)*k;
       const w=g.width+(nat.width-g.width)*k, h=g.height+(nat.height-g.height)*k;
       c.style.transform=`translate(${x-nat.left}px,${y-nat.top}px) scale(${w/nat.width},${h/nat.height})`;
@@ -504,7 +504,7 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
     grande.style.visibility='hidden'; casa.classList.add('vuota');
     c.classList.add('attivo'); c.classList.remove('fermo');
     if(!animato||ridotto){giro++;c.style.transform='none';c.classList.add('fermo');return;}
-    vola(true,800,()=>{c.style.transform='none';c.classList.add('fermo');});
+    vola(true,800,()=>{c.style.transform='none';c.classList.add('fermo');corpo.classList.remove('salta');void corpo.offsetWidth;corpo.classList.add('salta');});   // piccolo rimbalzo sul posto
   }
   function torna(){
     fuori=false;
