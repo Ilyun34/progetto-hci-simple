@@ -202,6 +202,56 @@ a.tappa:focus-visible .card{outline:3px solid var(--lilla-600);outline-offset:3p
 .persona b{display:block;color:var(--blu-800);font-size:15px;font-weight:700;line-height:1.3;transition:color .3s}
 .persona:hover b{color:var(--lilla-600)}
 
+/* Espressioni della mascotte: un piccolo gioco tra Prototipo e Team */
+.espr .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.palco-m{position:relative;width:100%;max-width:760px;margin-top:40px;padding:72px 24px 40px;border-radius:28px;background:radial-gradient(60% 70% at 50% 40%,#fff,var(--blu-50));border:1px solid var(--bordo-tenue);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.faccia{position:relative;width:min(300px,64vw);aspect-ratio:131/56;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));display:flex;align-items:center;justify-content:center;gap:15%;box-shadow:0 34px 60px -26px rgb(5 34 73 / .6);transition:box-shadow .5s,rotate .5s var(--ease),translate .5s var(--ease)}
+.faccia .occhi{display:flex;gap:inherit;width:100%;justify-content:center;transition:translate .5s var(--ease)}
+.faccia .oc{position:relative;width:15%;aspect-ratio:1;transition:translate .45s var(--ease),scale .3s var(--ease)}
+.faccia .oc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.faccia .oc svg > *{transition:opacity .25s,scale .35s cubic-bezier(.3,1.5,.5,1);transform-origin:10px 10px}
+.faccia .oc .tondo{fill:#fff}
+.faccia .oc .meta{fill:#fff;opacity:0;scale:1 .4}
+.faccia .oc .felice{fill:none;stroke:#fff;stroke-width:4.8;stroke-linecap:round;opacity:0;scale:.5}
+.faccia.batte .oc{scale:1 .1}
+.faccia .eco{position:absolute;inset:-14%;border-radius:999px;border:2px solid rgb(6 45 97 / .18);opacity:0;pointer-events:none}
+.faccia .raggio{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s}
+.faccia .raggio::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .28),transparent)}
+/* Ascolta: occhi in alto, onde che arrivano */
+.faccia[data-e=ascolta] .occhi{translate:0 -10%}
+.faccia[data-e=ascolta] .eco{animation:eco 1.8s ease-out infinite}
+.faccia[data-e=ascolta] .eco + .eco{animation-delay:.9s}
+@keyframes eco{0%{opacity:.9;scale:.92}100%{opacity:0;scale:1.25}}
+/* Analizza: occhi piccoli che scorrono il testo, luce che passa */
+.faccia[data-e=analizza] .oc{scale:.82}
+.faccia[data-e=analizza] .occhi{animation:scorri 1.6s ease-in-out infinite}
+.faccia[data-e=analizza] .raggio{opacity:1}
+.faccia[data-e=analizza] .raggio::after{animation:raggio 1.6s ease-in-out infinite}
+@keyframes scorri{0%,100%{translate:-14% 0}50%{translate:14% 0}}
+@keyframes raggio{0%{left:-30%}100%{left:100%}}
+/* Protegge: occhi a metà, concentrati, alone verde */
+.faccia[data-e=protegge] .tondo{opacity:0;scale:1 .5}
+.faccia[data-e=protegge] .meta{opacity:1;scale:1}
+.faccia[data-e=protegge]{box-shadow:0 0 0 10px rgb(0 191 99 / .16),0 0 0 22px rgb(0 191 99 / .07),0 34px 60px -26px rgb(5 34 73 / .6)}
+/* Fatto: occhi felici e un saltino */
+.faccia[data-e=fatto] .tondo{opacity:0;scale:.5}
+.faccia[data-e=fatto] .felice{opacity:1;scale:1}
+.faccia[data-e=fatto]{animation:salto-f .6s cubic-bezier(.3,.7,.4,1)}
+@keyframes salto-f{0%,100%{translate:0 0}35%{translate:0 -14px}65%{translate:0 2px}}
+/* Resta tra noi: occhiolino e testa inclinata */
+.faccia[data-e=segreto]{rotate:-5deg}
+.faccia[data-e=segreto] .occhi{translate:-8% 0}
+.faccia[data-e=segreto] .oc + .oc .tondo{opacity:0;scale:.5}
+.faccia[data-e=segreto] .oc + .oc .felice{opacity:1;scale:1}
+.didascalia{min-height:3.2em;margin-top:40px;font-size:17px;color:var(--testo-2);max-width:42ch;transition:opacity .25s}
+.didascalia b{display:block;font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lilla-600);margin-bottom:8px}
+.scelte{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.scelte button{font:700 14px/1 var(--sans);padding:11px 16px;border-radius:999px;border:1.5px solid var(--blu-100);background:#fff;color:var(--blu-800);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s var(--ease),background .2s,color .2s,border-color .2s,box-shadow .2s}
+.scelte button:hover{transform:translateY(-2px);border-color:var(--blu-800);box-shadow:0 8px 18px -12px rgb(5 34 73 / .5)}
+.scelte button:active{transform:scale(.95)}
+.scelte button[aria-pressed=true]{background:var(--blu-800);border-color:var(--blu-800);color:#fff}
+.scelte button:focus-visible{outline:3px solid var(--lilla-600);outline-offset:3px}
+
 footer{background:var(--blu-900);color:#c4cee3;padding:56px 0 48px;font-size:15px}
 footer .riga{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
 footer .brand b{color:#fff}
@@ -441,7 +491,30 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="blocco bianco" id="team">
+<section class="blocco bianco espr" id="mascotte">
+  <div class="wrap">
+    <div class="testa centro">
+      <p class="eyebrow">La mascotte</p>
+      <h2>Ti dice sempre cosa sta facendo</h2>
+      <p class="lead">La mascotte di Maskd ha un'espressione per ogni momento della protezione, così capisci a che punto è senza leggere nulla. Provale.</p>
+    </div>
+    <div class="palco-m">
+      <div class="faccia" id="faccia" data-e="ascolta" role="img" aria-label="Mascotte di Maskd: Ascolta">
+        <span class="eco"></span><span class="eco"></span><span class="raggio"></span>
+        <span class="occhi"><span class="oc"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="tondo" cx="10" cy="10" r="10"/><path class="meta" d="M0 8h20a10 10 0 0 1-20 0z"/><path class="felice" d="M1.5 14Q10 0 18.5 14"/></svg></span><span class="oc"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="tondo" cx="10" cy="10" r="10"/><path class="meta" d="M0 8h20a10 10 0 0 1-20 0z"/><path class="felice" d="M1.5 14Q10 0 18.5 14"/></svg></span></span>
+      </div>
+      <p class="didascalia" id="didascalia" aria-live="polite"><b>Ascolta</b>Mentre scrivi, Maskd è attento a quello che stai per mandare.</p>
+      <div class="scelte" role="group" aria-label="Espressioni della mascotte">
+        <button type="button" data-e="ascolta" aria-pressed="true">Ascolta</button>
+        <button type="button" data-e="analizza" aria-pressed="false">Analizza</button>
+        <button type="button" data-e="protegge" aria-pressed="false">Protegge</button>
+        <button type="button" data-e="fatto" aria-pressed="false">Fatto</button>
+        <button type="button" data-e="segreto" aria-pressed="false">Resta tra noi</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="blocco" id="team">
   <div class="wrap">
     <div class="testa">
       <p class="eyebrow">Team</p>
@@ -597,7 +670,7 @@ let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);atte
 
 // Comparsa allo scorrimento (nei due sensi, si ripete ogni volta)
 (()=>{
-  const gruppi=['.demo-card','.testa','.passi3 > *','.numeri','.bisogni > *','.percorso','.percorso > *','.telefono','.proto .wrap > div:last-child > *','.team > *'];
+  const gruppi=['.demo-card','.testa','.passi3 > *','.numeri','.bisogni > *','.percorso','.percorso > *','.telefono','.proto .wrap > div:last-child > *','.palco-m','.team > *'];
   const el=[];
   gruppi.forEach(sel=>document.querySelectorAll(sel).forEach(e=>{
     if(el.includes(e)) return;
@@ -623,6 +696,35 @@ let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);atte
     }
   }),{threshold:0,rootMargin:'0px 0px -6% 0px'});
   el.forEach(e=>io.observe(e));
+})();
+
+// Espressioni della mascotte: scegli dai tasti sotto; finché non tocchi nulla cambiano da sole quando la sezione è visibile
+(()=>{
+  const f=document.getElementById('faccia'); if(!f) return;
+  const did=document.getElementById('didascalia'), tasti=[...document.querySelectorAll('.scelte button')];
+  const testi={ascolta:['Ascolta','Mentre scrivi, Maskd è attento a quello che stai per mandare.'],
+    analizza:['Analizza','Controlla il testo e trova nomi, dati sulla salute e le tue parole.'],
+    protegge:['Protegge','Con un tocco i dati diventano segnaposto che conservano il senso.'],
+    fatto:['Fatto','Il messaggio è pronto: al chatbot arriva solo quello che hai scelto.'],
+    segreto:['Resta tra noi','I dati veri restano sul telefono e tornano al loro posto nella risposta.']};
+  const lento=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let attuale='ascolta', toccato=false, giro=null, visibile=false;
+  function mostra(e){
+    if(e===attuale&&e!=='fatto') return;
+    attuale=e;
+    f.dataset.e=''; void f.offsetWidth; f.dataset.e=e;   // riparte anche il saltino di «Fatto»
+    f.setAttribute('aria-label','Mascotte di Maskd: '+testi[e][0]);
+    tasti.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.e===e)));
+    did.style.opacity=0;
+    setTimeout(()=>{did.innerHTML=`<b>${testi[e][0]}</b>${testi[e][1]}`;did.style.opacity=1;},lento?0:180);
+  }
+  tasti.forEach(t=>t.addEventListener('click',()=>{toccato=true;clearInterval(giro);mostra(t.dataset.e);}));
+  const ordine=Object.keys(testi);
+  new IntersectionObserver(([e])=>{
+    visibile=e.isIntersecting; clearInterval(giro);
+    if(visibile&&!toccato&&!lento) giro=setInterval(()=>mostra(ordine[(ordine.indexOf(attuale)+1)%ordine.length]),3200);
+  },{threshold:.5}).observe(f);
+  if(!lento) setInterval(()=>{if(!visibile||attuale==='fatto'||attuale==='segreto')return;f.classList.add('batte');setTimeout(()=>f.classList.remove('batte'),160);},3900);
 })();
 
 // --- La mascotte si stacca e ti accompagna in basso a destra ---
