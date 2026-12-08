@@ -1,0 +1,31 @@
+# Indice delle slide della C4: capitoli e titolo di ogni slide (numero = pagina del PDF).
+- capitolo: Introduzione
+  slide:
+    - { n: 1, titolo: "Ask everything. Stay maskd." }
+    - { n: 2, titolo: "SIMPLE: componenti e dominio" }
+- capitolo: Dal compito 3 al compito 4
+  slide:
+    - { n: 3, titolo: "Cosa non funzionava" }
+    - { n: 4, titolo: "Cosa è cambiato" }
+    - { n: 5, titolo: "File e foto senza uscire dalla chat" }
+    - { n: 6, titolo: "Prima e dopo" }
+- capitolo: Scelte di progettazione
+  slide:
+    - { n: 7, titolo: "Meccanismi di interazione" }
+    - { n: 8, titolo: "Layout, griglia e Gestalt" }
+    - { n: 9, titolo: "Tipografia, colore e testi" }
+    - { n: 10, titolo: "Contenuti e navigazione" }
+    - { n: 11, titolo: "Il design e i bisogni" }
+    - { n: 12, titolo: "Convenzioni di Android che seguiamo" }
+- capitolo: Per i valutatori
+  slide:
+    - { n: 13, titolo: "Maskd: obiettivo del prototipo" }
+    - { n: 14, titolo: "Utenti target: personas e bisogni" }
+    - { n: 15, titolo: "Contesto d'uso" }
+    - { n: 16, titolo: "I tre task da svolgere" }
+    - { n: 17, titolo: "Task 1 · Proteggere i dati in un messaggio" }
+    - { n: 18, titolo: "Task 2 · Preparare un documento per il chatbot" }
+    - { n: 19, titolo: "Task 3 · Decidere cosa non condividere mai" }
+    - { n: 20, titolo: "Cosa osservare durante la valutazione" }
+    - { n: 21, titolo: "Finalità e limiti del prototipo" }
+    - { n: 22, titolo: "Chiusura" }
