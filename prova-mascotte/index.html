@@ -231,8 +231,9 @@ footer a{color:#fff}
 .compagno.fermo .corpo{box-shadow:0 6px 14px -4px rgb(5 34 73 / .45),0 1px 3px rgb(5 34 73 / .25)}
 .compagno.fermo:hover .corpo{transform:translateY(-3px);box-shadow:0 10px 20px -6px rgb(5 34 73 / .5),0 1px 3px rgb(5 34 73 / .25)}
 .compagno:focus-visible .corpo{outline:3px solid var(--lilla-600);outline-offset:3px}
-.compagno .su{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);font:700 12px/1 var(--sans);color:var(--blu-800);background:#fff;padding:6px 9px;border-radius:999px;box-shadow:0 4px 12px -4px rgb(5 34 73 / .3);white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
-.compagno.fermo:hover .su,.compagno:focus-visible .su{opacity:1;transform:translate(-50%,0)}
+.compagno .corpo.salta{animation:salta .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes salta{0%{transform:none}25%{transform:translateY(-5px) scale(1.02,.98)}50%{transform:none}70%{transform:translateY(-2px)}100%{transform:none}}
+.compagno.sparisce{opacity:0;transition:opacity .18s}
 .compagno .corpo.batte .occhio{animation:batti .18s ease-in-out}
 /* quando la mascotte parte, onde, alone e scritta del suo posto svaniscono e tornano con lei */
 .mascotte .onda,.mascotte .alone,.mascotte .stato{transition:opacity .5s}
@@ -451,11 +452,12 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
   const ridotto=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const c=document.createElement('button');
   c.type='button'; c.className='compagno'; c.setAttribute('aria-label','Torna all\'inizio della pagina');
-  c.innerHTML='<span class="su" aria-hidden="true">↑ Torna su</span><span class="corpo"><span class="occhio"></span><span class="occhio"></span></span>';
+  c.innerHTML='<span class="corpo"><span class="occhio"></span><span class="occhio"></span></span>';
   document.body.append(c);
   const corpo=c.querySelector('.corpo'), occhiC=[...c.querySelectorAll('.occhio')];
   let fuori=false, giro=0;
-  const easing=t=>1-Math.pow(1-t,3);
+  const outBack=t=>{const k=1.35;return 1+(k+1)*Math.pow(t-1,3)+k*Math.pow(t-1,2);};   // arrivo con un piccolo rimbalzo
+  const inOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;                              // ritorno morbido
   // Il volo si ricalcola a ogni fotogramma: segue la mascotte grande anche mentre la pagina scorre
   function vola(daGrande, durata, fine){
     const mio=++giro;
@@ -465,8 +467,7 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
     const passo=now=>{
       if(mio!==giro) return;
       const g=grande.getBoundingClientRect();
-      let p=Math.min(1,(now-t0)/durata), k=easing(p);
-      if(!daGrande) k=1-k;            // ritorno: dalla posizione piccola a quella grande
+      let p=Math.min(1,(now-t0)/durata), k=daGrande?outBack(p):1-inOut(p);
       const x=g.left+(nat.left-g.left)*k, y=g.top+(nat.top-g.top)*k;
       const w=g.width+(nat.width-g.width)*k, h=g.height+(nat.height-g.height)*k;
       c.style.transform=`translate(${x-nat.left}px,${y-nat.top}px) scale(${w/nat.width},${h/nat.height})`;
@@ -479,14 +480,19 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
     grande.style.visibility='hidden'; casa.classList.add('vuota');
     c.classList.add('attivo'); c.classList.remove('fermo');
     if(!animato||ridotto){giro++;c.style.transform='none';c.classList.add('fermo');return;}
-    vola(true,700,()=>{c.style.transform='none';c.classList.add('fermo');});
+    vola(true,800,()=>{c.style.transform='none';c.classList.add('fermo');});
   }
   function torna(){
     fuori=false;
     c.classList.remove('fermo'); casa.classList.remove('vuota');
-    const fine=()=>{c.classList.remove('attivo');c.style.transform='none';grande.style.visibility='';};
+    occhiC.forEach((o,i)=>o.style.transform=occhi[i].style.transform||'');   // gli occhi partono già dove guardano quelli grandi
+    const fine=()=>{
+      grande.style.visibility='';
+      c.classList.add('sparisce');
+      setTimeout(()=>{c.classList.remove('attivo','sparisce');c.style.transform='none';},200);
+    };
     if(ridotto){giro++;fine();return;}
-    vola(false,600,fine);
+    vola(false,850,fine);
   }
   c.addEventListener('click',()=>scrollTo({top:0,behavior:ridotto?'auto':'smooth'}));
   let primo=true;
@@ -506,6 +512,7 @@ document.querySelectorAll('.rivela').forEach(el=>io.observe(el));
       occhiC.forEach(o=>o.style.transform=`translate(${Math.cos(ang)*max*d}px,${Math.sin(ang)*max*d}px)`);
     });
     setInterval(()=>{corpo.classList.add('batte');setTimeout(()=>corpo.classList.remove('batte'),200)},4200);
+    setInterval(()=>{if(!c.classList.contains('fermo')||c.matches(':hover'))return;corpo.classList.remove('salta');void corpo.offsetWidth;corpo.classList.add('salta');},7000);
   }
 })();
 </script>
