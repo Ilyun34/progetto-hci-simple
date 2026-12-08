@@ -1,0 +1,33 @@
+/* Effetti dei tasti e del menu (scelte del gruppo, 08/12): onda sui tasti, mascotte che scivola nel menu.
+   Il comportamento è in sito/assets/tasti.js, che aggiunge le classi .onda e .con-mascotte. */
+
+/* Onda: parte dal punto in cui entra il puntatore e riempie il tasto; al clic un'eco lilla */
+.onda{position:relative;isolation:isolate;overflow:hidden}
+.onda > .goccia{position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:var(--d,0);height:var(--d,0);translate:-50% -50%;border-radius:50%;background:var(--g,#0F4A99);scale:0;transition:scale .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.onda.su > .goccia{scale:1}
+.onda.eco{animation:eco-tasto .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes eco-tasto{from{box-shadow:0 0 0 0 rgb(123 79 176 / .55)}to{box-shadow:0 0 0 14px rgb(123 79 176 / 0)}}
+.btn.onda:hover,.barra button.onda:hover,.scelte button.onda:hover{transform:none}
+.btn.onda:active,.barra button.onda:active,.scelte button.onda:active,.tondo.onda:active{transform:scale(.96)}
+.btn.vuoto.onda{--g:var(--blu-800);transition:color .3s,transform .15s}
+.btn.vuoto.onda.su{color:#fff}
+.barra button.sec.onda,.scelte button.onda,.tondo.onda,.schede a.onda{--g:var(--blu-100)}
+.scelte button.onda[aria-pressed=true],.schede a.onda[aria-current]{--g:#0F4A99}
+.schede a.onda.su{color:var(--blu-800)}
+.schede a.onda[aria-current].su{color:#fff}
+
+/* Mascotte nel menu: scivola su una guida sotto le voci, guarda dove va e sbatte gli occhi quando arriva */
+.nav.con-mascotte{position:relative}
+.nav.con-mascotte a,.nav.con-mascotte a:hover{background:none}
+.nav.con-mascotte a:hover,.nav.con-mascotte a.qui{color:var(--blu-800)}
+.nav .binario{position:absolute;bottom:0;height:2px;border-radius:2px;background:rgb(6 45 97 / .14);opacity:0;transition:opacity .35s;pointer-events:none}
+.nav .binario i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgb(123 79 176 / 0),rgb(123 79 176 / .55));transform-origin:left;scale:var(--p,0) 1;transition:scale .55s cubic-bezier(.34,1.4,.64,1)}
+.nav.con-mascotte:hover .binario,.nav.con-mascotte.vede .binario{opacity:1}
+.nav .mascottina{position:absolute;left:0;bottom:-4px;width:24px;height:10px;border-radius:999px;background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 0 2px rgb(255 255 255 / .9),0 4px 10px -4px rgb(5 34 73 / .6);transition:translate .55s cubic-bezier(.34,1.4,.64,1),opacity .25s,scale .3s cubic-bezier(.34,1.4,.64,1);pointer-events:none}
+.nav .mascottina.via{opacity:0;scale:.4}
+.nav .mascottina i{width:3.5px;height:3.5px;border-radius:50%;background:#fff;transition:translate .25s ease}
+.nav .mascottina.batte i{animation:batti-m .22s}
+.nav .mascottina.salta{animation:salta-m .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes batti-m{50%{scale:1 .1}}
+@keyframes salta-m{30%{transform:translateY(-5px) scale(.95,1.08)}60%{transform:translateY(0) scale(1.08,.9)}}
+@media (prefers-reduced-motion:reduce){.onda > .goccia,.nav .mascottina{transition:none}.onda.eco,.nav .mascottina.salta,.nav .mascottina.batte i{animation:none}}
