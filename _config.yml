@@ -12,7 +12,7 @@ exclude:
 
 # Link di condivisione del prototipo Figma (C4). Quando è pieno, «Esplora l'idea» (barra in alto e home) apre
 # direttamente il prototipo; finché è vuoto porta alla sezione Prototipo della home.
-prototipo_figma: ""
+prototipo_figma: "https://shorturl.at/ietxr"
 
 # Elenco di foto e documenti nelle pagine delle consegne (false = solo slide e link).
 mostra_materiali: false
