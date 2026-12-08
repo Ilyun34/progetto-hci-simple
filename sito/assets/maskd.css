@@ -226,3 +226,6 @@ footer a{color:#fff}
 .compagno.chiaro .occhio{background:var(--blu-800)}
 @media (max-width:560px){.compagno{width:60px;right:16px;bottom:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rivela{opacity:1;transform:none}}
+
+.guida-tasti{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.guida-tasti .btn{justify-content:center;text-align:center}

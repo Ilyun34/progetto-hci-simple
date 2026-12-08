@@ -72,6 +72,7 @@
       </div>
       <div class="azioni">
 {% if page.link %}{% assign l0 = page.link | first %}{% if l0.url == "#" or l0.url == "" %}<span class="btn vuoto" style="opacity:.6;cursor:default">{{ l0.titolo }} · in arrivo</span>{% else %}<a class="btn pieno" href="{{ l0.url }}" target="_blank" rel="noopener">{{ l0.titolo }} ↗</a>{% endif %}{% endif %}
+{% if page.altri_link %}{% for l in page.link offset:1 %}{% if l.url != "#" and l.url != "" %}<a class="btn vuoto" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.titolo }} ↗</a>{% endif %}{% endfor %}{% endif %}
 {% if slide %}<a class="btn vuoto" href="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" download>Scarica il PDF</a>{% endif %}
       </div>
     </div>
@@ -132,7 +133,7 @@
         <h2>Prima di iniziare</h2>
         <p class="lead">{{ v.intro }}</p>
       </div>
-      {% if proto.url and proto.url != "#" %}<a class="btn pieno" href="{{ proto.url }}" target="_blank" rel="noopener">Apri il prototipo su Figma ↗</a>{% else %}<span class="btn pieno spento" aria-disabled="true">Prototipo Figma · in arrivo</span>{% endif %}
+      {% if proto.url and proto.url != "#" %}<div class="guida-tasti"><a class="btn pieno" href="{{ proto.url }}" target="_blank" rel="noopener">Apri il prototipo su Figma ↗</a>{% if page.altri_link %}{% for l in page.link offset:1 %}{% if l.url != "#" and l.url != "" %}<a class="btn vuoto" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.titolo }} ↗</a>{% endif %}{% endfor %}{% endif %}</div>{% else %}<span class="btn pieno spento" aria-disabled="true">Prototipo Figma · in arrivo</span>{% endif %}
     </div>
     <div class="tre-g">
       <article><h3>Obiettivo</h3><p>{{ v.obiettivo }}</p></article>
