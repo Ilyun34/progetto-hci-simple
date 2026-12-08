@@ -122,6 +122,34 @@
       <div class="pellicola" aria-label="Tutte le slide"></div>
     </div>
   </div>
+{% elsif page.valutatori %}
+{% assign v = page.valutatori %}{% assign proto = page.link | first %}
+  <div class="guida" id="prima-di-iniziare">
+    <div class="guida-testa">
+      <div>
+        <p class="eyebrow">Per chi valuta il prototipo</p>
+        <h2>Prima di iniziare</h2>
+        <p class="lead">{{ v.intro }}</p>
+      </div>
+      {% if proto.url and proto.url != "#" %}<a class="btn pieno" href="{{ proto.url }}" target="_blank" rel="noopener">Apri il prototipo su Figma ↗</a>{% else %}<span class="btn pieno spento" aria-disabled="true">Prototipo Figma · in arrivo</span>{% endif %}
+    </div>
+    <div class="tre-g">
+      <article><h3>Obiettivo</h3><p>{{ v.obiettivo }}</p></article>
+      <article><h3>Per chi è</h3><p>{{ v.utenti }}</p></article>
+      <article><h3>Quando si usa</h3><p>{{ v.contesto }}</p></article>
+    </div>
+    {% if v.come_aprire %}<div class="apri-g"><h3>Come si usa il prototipo</h3><ol>{% for c in v.come_aprire %}<li>{{ c }}</li>{% endfor %}</ol></div>{% endif %}
+    <h3 class="sotto-t">I tre task</h3>
+    <div class="task-g">
+      {% for t in v.task %}<article class="task">
+        <div class="task-n"><span>{{ forloop.index }}</span><em>{{ t.livello }}</em></div>
+        <h4>{{ t.titolo }}</h4>
+        <p class="scena">{{ t.scena }}</p>
+        <dl><dt>Parti da</dt><dd>{{ t.partenza }}</dd><dt>Hai finito quando</dt><dd>{{ t.fatto }}</dd></dl>
+      </article>{% endfor %}
+    </div>
+    {% if v.limitazioni %}<div class="limiti"><h3>Cosa è simulato</h3><ul>{% for l in v.limitazioni %}<li>{{ l }}</li>{% endfor %}</ul></div>{% endif %}
+  </div>
 {% else %}
   <div class="blocco-c"><h3>{% if page.nota %}In arrivo{% else %}Slide{% endif %}</h3><p>{% if page.nota %}{{ page.nota }}{% else %}In preparazione{% if info.scadenza %}: la consegna è prevista entro il {{ info.scadenza }}{% endif %}.{% endif %}</p></div>
 {% endif %}

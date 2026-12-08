@@ -2,7 +2,6 @@
 layout: consegna
 title: Consegna 4 · Raffinamento del prototipo
 codice: C4
-nota: "Qui arriveranno il prototipo interattivo su Figma, il documento con le scelte di design e la guida per i valutatori."
 # Il prototipo Figma va qui sotto: sostituisci url con il link di condivisione
 # ("chiunque abbia il link può visualizzare"). I due documenti (scelte di design e
 # guida per i valutatori) vanno caricati in una sottocartella, es. C4/Documenti/.
@@ -10,4 +9,36 @@ link:
   - titolo: "Prototipo raffinato · Maskd"
     url: "#"
     tipo: Figma (in preparazione)
+# Guida per chi valuta il prototipo (valutazione euristica, C5). Si modifica qui.
+valutatori:
+  intro: "Questa pagina serve a chi valuterà il nostro prototipo senza conoscere il progetto. In due minuti trovi cos'è Maskd, per chi è pensato e i tre compiti da provare."
+  obiettivo: "Maskd protegge i dati personali che scrivi o alleghi in un chatbot AI. Li riconosce mentre scrivi, li sostituisce con segnaposto che conservano il senso, come [Nome] o [salute], e li rimette al loro posto nella risposta. Tutto resta sul telefono."
+  utenti: "Giovani adulti tra i 20 e i 26 anni, studenti e neolavoratori, che usano spesso un chatbot dal telefono, anche per cose personali, e hanno poco tempo per proteggersi a mano."
+  contesto: "Dal telefono, spesso in movimento, dentro la chat che si usa già (nel prototipo ChatGPT). Maskd vive nella tastiera; una piccola app serve a decidere cosa proteggere sempre e a vedere cosa è stato tolto."
+  come_aprire:
+    - "Apri il prototipo con il tasto qui sopra e avvialo in modalità presentazione (▶ in alto a destra). È in formato telefono."
+    - "Ogni task ha il suo punto di partenza: lo trovi nell'elenco dei flussi a sinistra."
+    - "Tocca le parti che useresti davvero. Per ricominciare un flusso premi R."
+  task:
+    - livello: Semplice
+      titolo: "Nascondere un dato personale in un messaggio prima di inviarlo al chatbot"
+      scena: "Sei Elena. Vuoi chiedere a ChatGPT di aiutarti a scrivere alla prof che il tuo compagno Marco Bianchi non sarà alla revisione per un problema di salute, senza che il chatbot riceva il suo nome e il motivo."
+      partenza: "La chat di ChatGPT, flusso del Task 1."
+      fatto: "Il messaggio è partito con i segnaposto e nella risposta del chatbot rivedi i dati veri."
+    - livello: Moderato
+      titolo: "Capire quali informazioni di un documento sono sensibili, anche di altre persone, e prepararne una versione da far analizzare al chatbot"
+      scena: "Vuoi che ChatGPT ti spieghi un referto medico, Referto_Clinico.pdf. Nel file ci sono i dati della paziente ma anche quelli della dottoressa e dell'ambulatorio."
+      partenza: "La chat di ChatGPT, flusso del Task 2 (file protetto)."
+      fatto: "Il referto protetto è allegato alla chat e sai quali dati sono stati coperti e perché."
+    - livello: Complesso
+      titolo: "Creare un elenco dei dati da non condividere mai, applicarlo a tutte le conversazioni e verificare cosa è stato tolto"
+      scena: "Non vuoi più ricordarti ogni volta di proteggere certi dati. Decidi una volta sola cosa Maskd deve coprire sempre, aggiungi una parola tua e controlla cosa è stato tolto nelle ultime conversazioni."
+      partenza: "La home dell'app Maskd, flusso del Task 3."
+      fatto: "La tua parola è nell'elenco «Le mie parole» e nello Storico vedi i dati tolti."
+  limitazioni:
+    - "La chat e le risposte del chatbot sono simulate: i messaggi sono già pronti e si scrivono toccando la tastiera."
+    - "Il riconoscimento è prestabilito: negli esempi Maskd trova sempre gli stessi dati."
+    - "Sono cliccabili solo gli elementi che servono ai tre task. Accesso, profilo e impostazioni generali non ci sono."
+    - "Alcune scelte, come i dati da proteggere sempre, mostrano l'aspetto ma non cambiano il resto del prototipo."
+    - "Nomi, referti e messaggi sono tutti inventati."
 ---
