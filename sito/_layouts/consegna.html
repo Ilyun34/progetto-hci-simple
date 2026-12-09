@@ -65,7 +65,7 @@
         <h1>{{ info.titolo }}</h1>
         <p class="lead">{{ page.lead | default: info.descrizione }}</p>
         <div class="meta">
-{% if info.stato == "consegnata" %}<span class="ok">✓ Completata</span>{% elsif info.stato %}<span class="wip">● {{ info.stato | capitalize }}</span>{% endif %}
+{% if info.stato == "consegnata" %}<span class="ok">Completata</span>{% elsif info.stato %}<span class="wip">● {{ info.stato | capitalize }}</span>{% endif %}
 {% if info.scadenza %}<span>Scadenza {{ info.scadenza }}</span>{% endif %}
 {% if indice %}{% assign ultimo = indice | last %}{% assign ultima = ultimo.slide | last %}<span>{{ ultima.n }} slide</span>{% endif %}
         </div>

@@ -171,11 +171,9 @@ a.tappa:hover .n{color:var(--blu-800)}
 a.tappa:hover .apri i{translate:4px 0}
 .tappa .st{font:700 12px/1 var(--sans);display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:999px}
 .st.ok{background:var(--protetto-bg);color:var(--protetto)}
-.st.wip{background:var(--blu-100);color:var(--blu-800);gap:8px}
-.st.wip i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--blu-800)}
-.st.wip i::before,.st.wip i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--blu-800);animation:ondina 2.8s ease-out infinite}
-.st.wip i::after{animation-delay:1.4s}
-@keyframes ondina{from{scale:1;opacity:.55}to{scale:2.8;opacity:0}}
+.st.wip{background:var(--blu-100);color:var(--blu-800);gap:8px;padding-left:11px}
+.st.wip i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--blu-800);animation:ondina 2.4s ease-out infinite}
+@keyframes ondina{0%{box-shadow:0 0 0 0 rgb(6 45 97 / .35),0 0 0 0 rgb(6 45 97 / .2)}70%,100%{box-shadow:0 0 0 4px rgb(6 45 97 / 0),0 0 0 7px rgb(6 45 97 / 0)}}
 .tappa.blu{background:linear-gradient(135deg,#0A3A7A,var(--blu-800) 45%,var(--blu-900));border-color:transparent}
 .tappa.blu .n,a.tappa.blu:hover .n{color:rgb(255 255 255 / .25)}
 .tappa.blu h3,.tappa.blu p,.tappa.blu .apri{color:#fff}
@@ -473,10 +471,10 @@ footer a{color:#fff}
       <p class="lead">Sei tappe. Apri una tappa per sfogliare le sue slide e i link della consegna.</p>
     </div>
     <div class="percorso">
-      <a class="tappa" href="C1/" style="--c:0"><span class="n">01</span><span class="fase"><span class="m" style="--i:0">Capire</span></span><h3><span class="m" style="--i:1">Needfinding</span></h3><p><span class="m" style="--i:2">Sondaggio e interviste a utenti ed esperto.</span></p><span class="piede"><span class="st ok">✓ Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
-      <a class="tappa" href="C2/" style="--c:1"><span class="n">02</span><span class="fase"><span class="m" style="--i:0">Definire</span></span><h3><span class="m" style="--i:1">Bisogni e idea</span></h3><p><span class="m" style="--i:2">Sessioni osservate, personas, scenari, nome.</span></p><span class="piede"><span class="st ok">✓ Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
-      <a class="tappa" href="C3/" style="--c:2"><span class="n">03</span><span class="fase"><span class="m" style="--i:0">Ideare</span></span><h3><span class="m" style="--i:1">Task e primi prototipi</span></h3><p><span class="m" style="--i:2">Tre task, storyboard, due concept a confronto.</span></p><span class="piede"><span class="st ok">✓ Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
-      <a class="tappa blu" href="C4/" style="--c:3"><span class="n">04</span><span class="fase"><span class="m" style="--i:0">Prototipare</span></span><h3><span class="m" style="--i:1">Prototipo mid-fidelity</span></h3><p><span class="m" style="--i:2">Prototipo interattivo e scelte di design.</span></p><span class="piede"><span class="st ok">✓ Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
+      <a class="tappa" href="C1/" style="--c:0"><span class="n">01</span><span class="fase"><span class="m" style="--i:0">Capire</span></span><h3><span class="m" style="--i:1">Needfinding</span></h3><p><span class="m" style="--i:2">Sondaggio e interviste a utenti ed esperto.</span></p><span class="piede"><span class="st ok">Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
+      <a class="tappa" href="C2/" style="--c:1"><span class="n">02</span><span class="fase"><span class="m" style="--i:0">Definire</span></span><h3><span class="m" style="--i:1">Bisogni e idea</span></h3><p><span class="m" style="--i:2">Sessioni osservate, personas, scenari, nome.</span></p><span class="piede"><span class="st ok">Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
+      <a class="tappa" href="C3/" style="--c:2"><span class="n">03</span><span class="fase"><span class="m" style="--i:0">Ideare</span></span><h3><span class="m" style="--i:1">Task e primi prototipi</span></h3><p><span class="m" style="--i:2">Tre task, storyboard, due concept a confronto.</span></p><span class="piede"><span class="st ok">Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
+      <a class="tappa blu" href="C4/" style="--c:3"><span class="n">04</span><span class="fase"><span class="m" style="--i:0">Prototipare</span></span><h3><span class="m" style="--i:1">Prototipo mid-fidelity</span></h3><p><span class="m" style="--i:2">Prototipo interattivo e scelte di design.</span></p><span class="piede"><span class="st ok">Completata</span><span class="apri">Apri <i aria-hidden="true">→</i></span></span></a>
       <div class="tappa attesa" style="--c:4"><span class="n">05</span><span class="fase"><span class="m" style="--i:0">Valutare</span></span><h3><span class="m" style="--i:1">Valutazione euristica</span></h3><p><span class="m" style="--i:2">Valutatori esterni provano il prototipo e segnalano i problemi.</span></p><span class="piede"><span class="st wip"><i aria-hidden="true"></i>In corso</span></span></div>
       <div class="tappa dopo" style="--c:5"><span class="n">06</span><span class="fase"><span class="m" style="--i:0">Testare</span></span><h3><span class="m" style="--i:1">Test con utenti</span></h3><p><span class="m" style="--i:2">Prove con utenti reali e ultime modifiche.</span></p><span class="faccina" aria-hidden="true"><i></i><i></i></span><span class="piede"><span class="nota">Si svela con la prossima consegna</span></span></div>
     </div>
