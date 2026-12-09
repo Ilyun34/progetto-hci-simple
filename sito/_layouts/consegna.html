@@ -124,7 +124,9 @@
       <div class="pellicola" aria-label="Tutte le slide"></div>
     </div>
   </div>
-{% elsif page.valutatori %}
+{% endif %}
+{% comment %}La guida per i valutatori si vede anche quando ci sono le slide (sotto di esse).{% endcomment %}
+{% if page.valutatori %}
 {% assign v = page.valutatori %}{% assign proto = page.link | first %}
   <div class="guida" id="prima-di-iniziare">
     <div class="guida-testa">
@@ -152,9 +154,10 @@
     </div>
     {% if v.limitazioni %}<div class="limiti"><h3>Cosa è simulato</h3><ul>{% for l in v.limitazioni %}<li>{{ l }}</li>{% endfor %}</ul></div>{% endif %}
   </div>
-{% else %}
-  <div class="blocco-c"><h3>{% if page.nota %}In arrivo{% else %}Slide{% endif %}</h3><p>{% if page.nota %}{{ page.nota }}{% else %}In preparazione{% if info.scadenza %}: la consegna è prevista entro il {{ info.scadenza }}{% endif %}.{% endif %}</p></div>
 {% endif %}
+{% unless slide or page.valutatori %}
+  <div class="blocco-c"><h3>{% if page.nota %}In arrivo{% else %}Slide{% endif %}</h3><p>{% if page.nota %}{{ page.nota }}{% else %}In preparazione{% if info.scadenza %}: la consegna è prevista entro il {{ info.scadenza }}{% endif %}.{% endif %}</p></div>
+{% endunless %}
 
 {% comment %}Link e materiali (tutti i file della cartella, raggruppati per sottocartella).{% endcomment %}
 {% assign gruppi = "" %}

@@ -138,6 +138,7 @@ footer a{color:#fff}
 /* Blocchi sotto le slide */
 /* C4: guida per chi valuta il prototipo */
 .guida{background:#fff;border:1px solid var(--bordo-tenue);border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:0 30px 60px -40px rgb(5 34 73 / .35)}
+.slide + .guida{margin-top:56px}
 .guida-testa{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
 .guida-testa h2{font-size:clamp(32px,4vw,46px);margin:.2em 0 .3em}
 .guida-testa .lead{max-width:60ch}
