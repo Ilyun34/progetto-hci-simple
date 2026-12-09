@@ -287,9 +287,9 @@ footer a{color:#fff}
 .persona.anima{scale:.85}
 
 /* Pannelli che reagiscono al passaggio del mouse: bordo che si accende vicino al puntatore (sito/assets/tasti.css, scelta di Ilya 09/12) */
-.passo,.bisogno,.numero,.lista li{transition:var(--tr-anima),box-shadow .3s,background .3s,border-color .3s}
+.passo,.bisogno,.numero,.lista li{transition:var(--tr-anima),box-shadow .3s,border-color .3s}
 .bisogno,.numero,.lista li{position:relative}
-.passo:hover{background:#fff;box-shadow:0 20px 40px -26px rgb(5 34 73 / .35)}
+.passo:hover{box-shadow:0 20px 40px -26px rgb(5 34 73 / .35)}
 .bisogno:hover,.lista li:hover{box-shadow:0 18px 34px -26px rgb(5 34 73 / .35)}
 .lista .k{transition:background .3s,color .3s}
 .lista li:hover .k{background:var(--blu-800);color:#fff}
@@ -676,10 +676,6 @@ let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);atte
     e.style.setProperty('--i',Math.max(0,fratelli.indexOf(e)));
     e.classList.add('anima'); el.push(e);
   }));
-  // numeri che contano da zero quando compaiono
-  const conta=n=>{const b=n.querySelector('b'),fine=parseInt(b.dataset.v||(b.dataset.v=b.textContent)),suff=b.dataset.v.replace(/\d+/,''),t0=performance.now();
-    const f=now=>{const k=Math.min(1,(now-t0)/1100),v=Math.round(fine*(1-Math.pow(1-k,3)));b.textContent=v+suff;if(k<1&&n.closest('.vista'))requestAnimationFrame(f);else b.textContent=b.dataset.v;};
-    requestAnimationFrame(f);};
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     const t=e.target;
     if(e.isIntersecting){
@@ -687,7 +683,6 @@ let attesaMisura; addEventListener('resize',()=>{clearTimeout(attesaMisura);atte
       t.classList.toggle('su',e.boundingClientRect.top<(e.rootBounds?e.rootBounds.top:0)+1);
       void t.offsetWidth; t.classList.add('vista');
       clearTimeout(t._fatto); t._fatto=setTimeout(()=>t.classList.add('fatto'),(+getComputedStyle(t).getPropertyValue('--i')||0)*90+850);   // poi il passaggio del mouse risponde subito
-      if(t.classList.contains('numeri')) t.querySelectorAll('.numero').forEach(conta);
     }else{
       clearTimeout(t._fatto); t.classList.remove('vista','fatto');
       t.classList.toggle('su',e.boundingClientRect.bottom<=(e.rootBounds?e.rootBounds.top:0)+1);   // uscito in alto: rientrerà dall'alto
