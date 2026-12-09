@@ -15,7 +15,7 @@
 .scelte button.onda[aria-pressed=true],.schede a.onda[aria-current]{--g:#0F4A99}
 .schede a.onda.su{color:var(--blu-800)}
 .percorso a.tappa.onda{--g:var(--blu-50)}
-.percorso a.tappa.ora.onda{--g:#0F4A99}
+.percorso a.tappa.blu.onda{--g:#0F4A99}
 .schede a.onda[aria-current].su{color:#fff}
 
 /* Mascotte nel menu: scivola su una guida sotto le voci, guarda dove va e sbatte gli occhi quando arriva */

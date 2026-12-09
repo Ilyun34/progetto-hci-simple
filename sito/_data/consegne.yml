@@ -1,5 +1,5 @@
 # Elenco delle consegne.
-# fase = tappa del processo; stato = consegnata / in corso (compare nella pagina della consegna).
+# fase = tappa del processo; stato = consegnata (sul sito «Completata») / in corso (compare nella pagina della consegna).
 # Per una nuova consegna: aggiungi un blocco qui sotto e crea la cartella (es. C3/) con un index.html
 # che contiene solo le righe di intestazione, come C2/index.html.
 - codice: C1
@@ -49,10 +49,10 @@
   fase: Prototipare
   stato: consegnata
   titolo: Raffinamento del prototipo
-  descrizione: Prototipo interattivo raffinato in Figma, navigabile da un valutatore esterno, con le scelte di design e la guida per la valutazione euristica.
+  descrizione: Prototipo interattivo mid-fidelity in Figma, navigabile da un valutatore esterno, con le scelte di design e la guida per la valutazione euristica.
   scadenza: 09/12/2026
   sezioni:
-    - titolo: Prototipo raffinato
+    - titolo: Prototipo mid-fidelity
       dettaglio: Link Figma navigabile, i 3 task della C3
     - titolo: Scelte di design
       dettaglio: Contenuti, navigazione, meccanismi di interazione
