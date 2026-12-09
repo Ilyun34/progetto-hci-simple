@@ -33,3 +33,10 @@
 @keyframes batti-m{50%{scale:1 .1}}
 @keyframes salta-m{30%{transform:translateY(-5px) scale(.95,1.08)}60%{transform:translateY(0) scale(1.08,.9)}}
 @media (prefers-reduced-motion:reduce){.onda > .goccia,.nav .mascottina{transition:none}.onda.eco,.nav .mascottina.salta,.nav .mascottina.batte i{animation:none}}
+
+/* Pannelli (non cliccabili): il bordo si accende di lilla vicino al puntatore e una luce morbida lo segue */
+.pannello-luce{position:relative}
+.pannello-luce > .luce-f,.pannello-luce > .luce-b{position:absolute;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s}
+.pannello-luce > .luce-f{inset:0;background:radial-gradient(300px circle at var(--lx,50%) var(--ly,50%),rgb(155 105 198 / .1),transparent 65%)}
+.pannello-luce > .luce-b{inset:-1px;padding:1.5px;background:radial-gradient(180px circle at var(--lx,50%) var(--ly,50%),var(--lilla-600),rgb(70 120 220 / .7) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pannello-luce:hover > .luce-f,.pannello-luce:hover > .luce-b{opacity:1}

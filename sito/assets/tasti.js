@@ -34,6 +34,16 @@
   }
   document.querySelectorAll(TASTI).forEach(prepara);
 
+  // ---------- Pannelli: bordo che si accende vicino al puntatore ----------
+  document.querySelectorAll(".passo, .bisogno, .numero, .lista li, .task, .in-breve .punto").forEach((p) => {
+    p.classList.add("pannello-luce");
+    p.insertAdjacentHTML("beforeend", '<span class="luce-f" aria-hidden="true"></span><span class="luce-b" aria-hidden="true"></span>');
+    p.addEventListener("pointermove", (e) => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty("--lx", e.clientX - r.left + "px"); p.style.setProperty("--ly", e.clientY - r.top + "px");
+    });
+  });
+
   // ---------- Mascotte nel menu ----------
   const nav = document.querySelector(".top .nav");
   if (!nav) return;
