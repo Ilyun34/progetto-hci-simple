@@ -41,6 +41,3 @@
 .pannello-luce > .luce-b{inset:-1px;padding:1.5px;background:radial-gradient(180px circle at var(--lx,50%) var(--ly,50%),var(--lilla-600),rgb(70 120 220 / .7) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .pannello-luce:hover > .luce-f,.pannello-luce:hover > .luce-b{opacity:1}
 .pannello-luce > .luce-f,.pannello-luce > .luce-b{margin:0}
-/* fascia dei numeri: si accendono solo le righe che esistono già (niente bordo nel vuoto ai due estremi) */
-.numero:first-child > .luce-b{padding-left:0}
-.numero:last-child > .luce-b{padding-right:0}
