@@ -104,7 +104,7 @@ footer a{color:#fff}
 
 .palco{min-width:0}
 .wrap.larga{max-width:1440px}
-.wrap.larga>.blocchi,.wrap.larga>.vicine,.wrap.larga>.blocco-c{max-width:calc(var(--max) - 2 * var(--pad));margin-left:auto;margin-right:auto}
+.wrap.larga>.blocchi,.wrap.larga>.vicine,.wrap.larga>.blocco-c,.wrap.larga>.guida{max-width:calc(var(--max) - 2 * var(--pad));margin-left:auto;margin-right:auto}
 .slide.piena{grid-template-columns:1fr}
 .slide.piena .palco{width:100%;max-width:max(640px,calc((100vh - 230px) * 16 / 9));margin:0 auto}
 .slide.piena .pellicola{justify-content:safe center}
@@ -226,6 +226,14 @@ footer a{color:#fff}
 .compagno.chiaro .corpo{background:#fff}
 .compagno.chiaro .occhio{background:var(--blu-800)}
 @media (max-width:560px){.compagno{width:60px;right:16px;bottom:16px}}
+/* Al passaggio del mouse gli occhi diventano, morbidi, una freccia «^»: il clic riporta in cima */
+@media (hover:hover){
+  .compagno .occhio{height:35%;aspect-ratio:auto;border-radius:999px;transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1),height .45s cubic-bezier(.34,1.3,.64,1)}
+  .compagno:hover .occhio{width:24%;height:17%}
+  .compagno:hover .occhio:first-child{transform:translate(54%,-20%) rotate(-42deg)}
+  .compagno:hover .occhio:last-child{transform:translate(-54%,-20%) rotate(42deg)}
+  .compagno:hover .corpo.batte .occhio{animation:none}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rivela{opacity:1;transform:none}}
 
 .guida-tasti{display:flex;flex-direction:column;align-items:stretch;gap:10px}

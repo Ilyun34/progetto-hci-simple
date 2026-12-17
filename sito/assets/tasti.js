@@ -44,6 +44,28 @@
     });
   });
 
+  // ---------- Menu a tendina sul telefono (sotto i 960 px il menu in barra è nascosto) ----------
+  (() => {
+    const barra = document.querySelector(".top .wrap"), menu = document.querySelector(".top .nav");
+    if (!barra || !menu) return;
+    const t = document.createElement("button");
+    t.type = "button"; t.className = "menu-t"; t.innerHTML = "<i></i><i></i>";
+    t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-controls", "tendina"); t.setAttribute("aria-label", "Apri il menu");
+    const p = document.createElement("nav");
+    p.className = "tendina"; p.id = "tendina"; p.setAttribute("aria-label", "Sezioni");
+    menu.querySelectorAll("a").forEach((a) => { const c = document.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; p.append(c); });
+    barra.append(t); barra.parentElement.append(p);
+    const apri = (si) => {
+      t.setAttribute("aria-expanded", String(si)); t.setAttribute("aria-label", si ? "Chiudi il menu" : "Apri il menu");
+      p.classList.toggle("aperta", si);
+    };
+    t.addEventListener("click", () => apri(t.getAttribute("aria-expanded") !== "true"));
+    p.addEventListener("click", (e) => { if (e.target.closest("a")) apri(false); });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".top")) apri(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && p.classList.contains("aperta")) { apri(false); t.focus(); } });
+    addEventListener("resize", () => { if (innerWidth > 960) apri(false); });
+  })();
+
   // ---------- Mascotte nel menu ----------
   const nav = document.querySelector(".top .nav");
   if (!nav) return;

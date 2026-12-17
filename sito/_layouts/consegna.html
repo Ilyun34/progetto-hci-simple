@@ -7,6 +7,10 @@
 {% comment %}Scelta di Ilya: slide a tutta larghezza, senza indice laterale (si riattiva con indice_laterale: true).{% endcomment %}
 {% assign laterale = false %}{% if page.indice_laterale == true %}{% assign laterale = true %}{% endif %}
 {% include slide.html codice=page.codice %}
+{% comment %}Versione leggera delle slide per il visualizzatore (immagini compresse, stesso contenuto): sito/assets/slide-lite/Cn.pdf.
+  Se manca si usa il PDF originale. «Scarica il PDF» scarica sempre l'originale. Se cambi il PDF di una consegna, rifai anche la versione leggera (o cancellala).{% endcomment %}
+{% assign lite_path = "/sito/assets/slide-lite/" | append: page.codice | append: ".pdf" %}{% assign slide_vista = nil %}
+{% for f in site.static_files %}{% if f.path == lite_path %}{% assign slide_vista = "sito/assets/slide-lite/" | append: page.codice | append: ".pdf" %}{% endif %}{% endfor %}
 <html lang="it">
 <head>
 <meta charset="utf-8">
@@ -73,7 +77,8 @@
       </div>
       <div class="azioni">
 {% if page.link %}{% assign l0 = page.link | first %}{% if l0.url == "#" or l0.url == "" %}<span class="btn vuoto" style="opacity:.6;cursor:default">{{ l0.titolo }} · in arrivo</span>{% else %}<a class="btn pieno" href="{{ l0.url }}" target="_blank" rel="noopener">{{ l0.titolo }} ↗</a>{% endif %}{% endif %}
-{% if page.altri_link %}{% for l in page.link offset:1 %}{% if l.url != "#" and l.url != "" %}<a class="btn vuoto" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.titolo }} ↗</a>{% endif %}{% endfor %}{% endif %}
+{% comment %}Con la guida per i valutatori gli altri link stanno solo nella guida (niente bottoni ripetuti).{% endcomment %}
+{% if page.altri_link and page.valutatori == nil %}{% for l in page.link offset:1 %}{% if l.url != "#" and l.url != "" %}<a class="btn vuoto" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.titolo }} ↗</a>{% endif %}{% endfor %}{% endif %}
 {% if slide %}<a class="btn vuoto" href="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" download>Scarica il PDF</a>{% endif %}
       </div>
     </div>
@@ -122,7 +127,7 @@
 {% comment %}La guida per i valutatori si vede anche quando ci sono le slide (sopra le slide).{% endcomment %}
 {% if slide %}
 {% capture titoli %}{% for cap in indice %}{% for s in cap.slide %}{% capture t %}{{ cap.capitolo }} · {{ s.titolo }}{% endcapture %}"{{ s.n }}":{{ t | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-  <div class="slide{% unless indice and laterale %} piena{% endunless %}" data-slide="{{ base }}{{ page.codice }}/{{ slide | uri_escape }}" data-titoli="&#123;{{ titoli | strip | escape }}&#125;">
+  <div class="slide{% unless indice and laterale %} piena{% endunless %}" data-slide="{{ base }}{% if slide_vista %}{{ slide_vista }}{% else %}{{ page.codice }}/{{ slide | uri_escape }}{% endif %}" data-titoli="&#123;{{ titoli | strip | escape }}&#125;">
 {% if indice and laterale %}
     <details class="indice" open aria-label="Indice delle slide">
       <summary><h2>Indice</h2></summary>
@@ -175,9 +180,11 @@
 {% assign gruppi = gruppi | split: "|" | uniq %}
 {% comment %}Con mostra_materiali: false in _config.yml la pagina mostra solo slide e link (scelta del gruppo).{% endcomment %}
 {% unless site.mostra_materiali %}{% assign gruppi = "" | split: "|" %}{% endunless %}
-{% if page.link or gruppi.size > 0 %}
+{% comment %}Con la guida per i valutatori i link sono già nella guida: il riquadro «Prototipi e link» non si ripete.{% endcomment %}
+{% assign blocco_link = page.link %}{% if page.valutatori %}{% assign blocco_link = nil %}{% endif %}
+{% if blocco_link or gruppi.size > 0 %}
   <div class="blocchi">
-{% if page.link %}
+{% if blocco_link %}
     <div class="blocco-c">
       <h3>Prototipi e link</h3>
       <ul class="voci">
