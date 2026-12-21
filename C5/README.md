@@ -34,4 +34,4 @@ Sul piano dell'interfaccia, le incoerenze principali riguardano le azioni che el
 
 ## In questa cartella
 
-Il report di gruppo completo, con la descrizione di ogni problema, gli screenshot, la tabella per euristica e le raccomandazioni per il gruppo Tabularium.
+[Valutazione euristica di gruppo - House DOC.pdf](<Valutazione euristica di gruppo - House DOC.pdf>): il report di gruppo completo, con la descrizione di ogni problema, gli screenshot, la tabella per euristica e le raccomandazioni per il gruppo Tabularium.
